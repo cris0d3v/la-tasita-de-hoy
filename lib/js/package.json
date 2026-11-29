@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Cliente de solo lectura del tipo de cambio del BCV",
   "type": "module",
+  "main": "./index.js",
   "types": "./index.d.ts",
   "exports": {
     ".": {
@@ -10,11 +11,22 @@
       "default": "./index.js"
     }
   },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md"
+  ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "test": "node --test"
   },
-  "license": "MIT"
+  "keywords": ["bcv", "venezuela", "tipo-de-cambio", "snapshot"],
+  "author": "Cristian Martínez",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cris0d3v/BCV-SCRAPER.git"
+  }
 }

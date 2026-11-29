@@ -9,6 +9,7 @@ demo-python/
 
 # Node
 node_modules/
+npkgs/
 
 # Astro
 web/dist/
