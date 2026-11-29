@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -138,6 +140,30 @@ class ClientTests(unittest.TestCase):
             bcv_scraper.get_value_date(ROOT / "data" / "example-snapshot.json"), "2026-11-30"
         )
         self.assertIsNone(bcv_scraper.get_rate("XXX", ROOT / "data" / "example-snapshot.json"))
+
+    def test_instalacion_aislada_como_paquete(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / "bcv"
+            package.mkdir()
+            for name in ("bcv_core.py", "bcv_scraper.py"):
+                shutil.copy(ROOT / ("core" if name == "bcv_core.py" else "lib/python") / name, package / name)
+            (package / "__init__.py").write_text(
+                "from .bcv_scraper import get_rate, get_snapshot, get_usd_rate, get_value_date, refresh\n",
+                encoding="utf-8",
+            )
+            env = {**os.environ, "PYTHONPATH": tmp}
+            script = "from bcv import get_usd_rate; print(get_usd_rate(%r))" % str(
+                ROOT / "data" / "example-snapshot.json"
+            )
+            result = subprocess.run(
+                [sys.executable, "-c", script],
+                cwd=tmp,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertEqual(result.stdout.strip(), "928.5454", result.stderr)
 
 
 if __name__ == "__main__":

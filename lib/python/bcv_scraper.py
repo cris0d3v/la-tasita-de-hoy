@@ -7,9 +7,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "core"))
-
-from bcv_core import BcvError, read_snapshot, refresh  # noqa: E402
+try:
+    from .bcv_core import BcvError, read_snapshot, refresh
+except ImportError:
+    sibling = Path(__file__).with_name("bcv_core.py")
+    root_core = Path(__file__).resolve().parents[2] / "core"
+    source = sibling.parent if sibling.exists() else root_core
+    sys.path.insert(0, str(source))
+    from bcv_core import BcvError, read_snapshot, refresh  # noqa: E402
 
 
 def get_snapshot(cache_file: str | Path | None = None) -> dict[str, Any] | None:
