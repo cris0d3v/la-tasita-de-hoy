@@ -11,6 +11,8 @@ import (
 	"strings"
 )
 
+// ! El cliente nunca consulta al BCV: solo lee cache; Refresh delega en core.
+
 const sourceURL = "https://www.bcv.org.ve/"
 
 var codes = [5]string{"USD", "EUR", "CNY", "TRY", "RUB"}

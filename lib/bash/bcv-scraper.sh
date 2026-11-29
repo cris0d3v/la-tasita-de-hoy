@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# ! Este cliente nunca consulta al BCV: solo lee cache; bcv_refresh delega en core.
+
 bcv_python() {
   if [ -n "${BCV_PYTHON:-}" ]; then
     printf '%s' "$BCV_PYTHON"

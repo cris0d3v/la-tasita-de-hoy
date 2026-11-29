@@ -1,5 +1,7 @@
 """Lectura del snapshot del BCV. Nunca abre red: refresh() delega en core."""
 
+# ! El cliente nunca consulta al BCV: solo lee la cache o invoca al descargador.
+
 from __future__ import annotations
 
 import json
@@ -17,6 +19,7 @@ except ImportError:
     from bcv_core import BcvError, read_snapshot, refresh  # noqa: E402
 
 
+# * API publica: todas las funciones son de solo lectura salvo refresh().
 def get_snapshot(cache_file: str | Path | None = None) -> dict[str, Any] | None:
     return read_snapshot(cache_file)
 

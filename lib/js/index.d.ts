@@ -1,3 +1,4 @@
+// * Tipos publicos del snapshot; currencies validas y estructura inmutable.
 export type CurrencyCode = 'USD' | 'EUR' | 'CNY' | 'TRY' | 'RUB';
 
 export interface BcvSnapshot {

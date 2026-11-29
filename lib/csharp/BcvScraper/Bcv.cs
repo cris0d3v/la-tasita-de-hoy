@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Text.Json;
 
+// ! El cliente solo lee la cache; Refresh() delega en el descargador unico.
+
 namespace BcvScraper;
 
 public static class Bcv
@@ -80,6 +82,7 @@ public static class Bcv
             : null;
     }
 
+    // ? BCV_CORE permite usar el paquete sin clonar el repo completo.
     private static string FindCore()
     {
         var dir = AppContext.BaseDirectory;

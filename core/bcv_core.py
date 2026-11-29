@@ -1,5 +1,7 @@
 """Descarga unico del tipo de cambio del BCV: como maximo un GET por dia."""
 
+# ! Regla critica: un solo GET por dia (America/Caracas). Sin --force ni reintentos.
+
 from __future__ import annotations
 
 import json
@@ -29,6 +31,7 @@ LOCK_MAX_AGE = 300
 try:
     CARACAS = ZoneInfo("America/Caracas")
 except Exception:
+    # ? Venezuela es UTC-4 fijo: fallback para Windows sin base de datos de zonas.
     CARACAS = timezone(timedelta(hours=-4), "America/Caracas")
 
 HttpGet = Callable[[str, dict[str, str]], tuple[int, dict[str, str], bytes]]
@@ -197,6 +200,7 @@ class _Text(HTMLParser):
 
 
 def _isolate(html: str) -> str:
+    # ? Delimitar el bloque evita leer el "Tipos de Cambio" obsoleto de 2019.
     parser = _Text()
     parser.feed(html)
     parser.close()
@@ -317,6 +321,7 @@ def read_snapshot(path: str | Path | None = None) -> dict[str, Any] | None:
     return snapshot
 
 
+# * Unico punto de red: todos los clientes delegan aqui.
 def refresh(
     *,
     http_get: HttpGet | None = None,

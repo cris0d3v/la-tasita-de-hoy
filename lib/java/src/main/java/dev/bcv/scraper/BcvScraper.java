@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+// ! El cliente solo lee la cache; refresh() delega en el descargador unico.
+
 public final class BcvScraper {
     private static final String SOURCE = "https://www.bcv.org.ve/";
     private static final List<String> CODES = List.of("USD", "EUR", "CNY", "TRY", "RUB");
@@ -89,6 +91,7 @@ public final class BcvScraper {
         return value == null || value.isBlank() ? fallback : value;
     }
 
+    // ? BCV_CORE permite usar la libreria sin el repo completo.
     private static String findCore() {
         Path dir = Path.of(System.getProperty("user.dir")).toAbsolutePath();
         for (int i = 0; i < 10; i += 1) {

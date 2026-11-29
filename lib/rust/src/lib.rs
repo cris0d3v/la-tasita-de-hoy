@@ -1,3 +1,5 @@
+// ! El cliente solo lee la cache; refresh() delega en el descargador unico.
+
 use serde::Deserialize;
 use std::env;
 use std::fs;

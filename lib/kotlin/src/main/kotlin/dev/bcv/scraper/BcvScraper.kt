@@ -3,6 +3,8 @@ package dev.bcv.scraper
 import java.io.File
 import java.math.BigDecimal
 
+// ! El cliente solo lee la cache; refresh() delega en el descargador unico.
+
 data class BcvSnapshot(
     val schemaVersion: Int,
     val source: String,
@@ -45,6 +47,7 @@ object BcvScraper {
 
     private fun parents(): Sequence<File> = generateSequence(File(".").absoluteFile) { it.parentFile }
 
+    // ? BCV_CORE permite usar la libreria sin el repo completo.
     private fun findCore(): String = parents()
         .map { File(it, "core/bcv_core.py") }
         .firstOrNull { it.exists() }?.path

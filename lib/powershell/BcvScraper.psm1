@@ -1,3 +1,5 @@
+# ! El modulo solo lee la cache; Update-BcvSnapshot delega en el descargador.
+
 $script:Codes = @('USD', 'EUR', 'CNY', 'TRY', 'RUB')
 
 function Get-BcvCachePath {
@@ -58,6 +60,7 @@ function Get-BcvValueDate {
     return $null
 }
 
+# ? BCV_CORE permite usar el modulo sin clonar el repo.
 function Find-BcvCore {
     $dir = $PSScriptRoot
     for ($i = 0; $i -lt 6; $i++) {
