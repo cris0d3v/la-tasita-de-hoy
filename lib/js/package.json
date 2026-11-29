@@ -1,0 +1,14 @@
+{
+  "name": "bcv-scraper",
+  "version": "1.0.0",
+  "description": "Cliente de solo lectura del tipo de cambio del BCV",
+  "type": "module",
+  "exports": "./index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
