@@ -68,6 +68,7 @@ Cada rama parte de la anterior; el diff de cada una contiene solo su propio cód
 | `lib/kotlin` | Cliente Kotlin (sin dependencias externas). |
 | `lib/powershell` | Módulo PowerShell 7 (`ConvertFrom-Json`). |
 | `lib/bash-cmd` | Funciones Bash + `refresh.cmd` para Windows. |
+| `lib/rust` | Cliente Rust con `serde_json` (no verificado: sin `cargo` local). |
 
 ## API (uniforme en todos los lenguajes)
 
