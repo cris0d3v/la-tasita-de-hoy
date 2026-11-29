@@ -4,21 +4,20 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import favicon from '../assets/svgs/logo-la-tasita-de-hoy.svg?url';
 import ogImage from '../assets/images/bcv_header_img.jpg?url';
-import { absoluteUrl } from '../utils/urls';
+import { absoluteUrl, baseUrl } from '../utils/urls';
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const publicBase = '/la-tasita-de-hoy/';
 const site = 'https://cris0d3v.github.io';
 const description = Astro.props.description ?? 'Tasas del BCV para leer desde tu lenguaje, sin depender de un servidor.';
 const title = Astro.props.title;
-const siteUrl = absoluteUrl(publicBase, site);
+const siteUrl = absoluteUrl(baseUrl, site);
 const ogImageUrl = absoluteUrl(ogImage.replace(/^\//, ''), siteUrl);
 
-const base = import.meta.env.BASE_URL;
+const base = baseUrl;
 const pathname = Astro.url.pathname.startsWith(base)
   ? Astro.url.pathname.slice(base.length)
   : Astro.url.pathname.replace(/^\//, '');

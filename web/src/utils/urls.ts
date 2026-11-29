@@ -1,5 +1,7 @@
-const base = import.meta.env.BASE_URL;
+const rawBase = import.meta.env.BASE_URL;
 
-export const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
+export const baseUrl = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+export const withBase = (path: string) => `${baseUrl}${path.replace(/^\//, '')}`;
 
 export const absoluteUrl = (path: string, site: URL | string) => new URL(path, site).href;
