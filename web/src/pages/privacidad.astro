@@ -2,34 +2,33 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Política de privacidad · la-tasita-de-hoy" description="Qué datos guarda y qué conexiones hace la-tasita-de-hoy.">
+<BaseLayout title="Privacidad - la-tasita-de-hoy" description="Qué archivos se guardan en tu equipo y cuándo se abre la conexión con el BCV.">
   <header class="page-head">
-    <span class="eyebrow">Privacidad</span>
     <h1>Política de privacidad</h1>
-    <p class="tagline">En corto: no hay servidor propio, no se piden datos personales y los archivos se quedan en tu equipo.</p>
+    <p class="tagline">No hay servidor propio ni formularios. Lo que se guarda vive en tu equipo y tú puedes borrarlo cuando quieras.</p>
   </header>
 
   <div class="prose">
-    <h2>Qué se guarda</h2>
+    <h2>Qué se guarda en tu equipo</h2>
     <p>El descargador escribe dos archivos en <code>~/.bcv-scraper/</code>:</p>
     <ul>
       <li><code>cache/bcv-YYYY-MM-DD.json</code>: el snapshot con las cinco tasas y la fecha valor.</li>
       <li><code>state.json</code>: día del último intento, hora de la última petición, <code>ETag</code>, <code>Last-Modified</code>, el último error y, si usas ventanas, las horas configuradas y las ventanas ya ejecutadas.</li>
     </ul>
-    <p>Puedes cambiar la ruta con <code>BCV_CACHE_DIR</code> o <code>BCV_CACHE_FILE</code>, y borrar la carpeta cuando quieras. El proyecto no necesita esos datos para funcionar de nuevo: volverá a consultar al día siguiente.</p>
+    <p>Si quieres otra ruta, cambia <code>BCV_CACHE_DIR</code> o <code>BCV_CACHE_FILE</code>. Puedes borrar la carpeta cuando quieras; el proyecto volverá a empezar al día siguiente.</p>
 
-    <h2>Qué conexiones hace</h2>
+    <h2>Cuándo se conecta</h2>
     <p>Solo el descargador abre red: <strong>un GET por día</strong> a <code>https://www.bcv.org.ve/</code>, o uno por ventana configurada con <code>BCV_SCHEDULE_TIMES</code>. Las librerías de los once lenguajes leen la caché; ninguna hace HTTP por su cuenta.</p>
-    <p>La petición usa un User-Agent identificable: <code>la-tasita-de-hoy/1.0 (+https://github.com/cris0d3v/BCV-SCRAPER)</code>. Si configuras <code>BCV_CONTACT</code>, ese texto se añade al User-Agent. Pon ahí solo un medio por el que quieras que te contacten.</p>
+    <p>La petición se identifica con un User-Agent honesto: <code>la-tasita-de-hoy/1.0 (+https://github.com/cris0d3v/BCV-SCRAPER)</code>. Si configuras <code>BCV_CONTACT</code>, ese texto se añade. Pon ahí solo una forma de contactarte.</p>
 
-    <h2>Esta página</h2>
-    <p>El sitio es estático. No usa cookies, analítica ni formularios. Las fuentes Geist se sirven desde el propio sitio, sin CDN externo. Los enlaces a GitHub y al BCV salen hacia esos servicios, que tienen sus propias políticas.</p>
+    <h2>Esta web</h2>
+    <p>Es estática: no hay cookies, contadores ni formularios. Las fuentes Geist se sirven desde el propio sitio. Los enlaces a GitHub y al BCV salen hacia esos servicios, que tienen sus propias reglas.</p>
 
-    <h2>Cómo eliminar tus datos locales</h2>
+    <h2>Cómo borrar lo guardado</h2>
     <pre class="cmd-block"><code>rm -rf ~/.bcv-scraper</code></pre>
     <p>En Windows: elimina la carpeta <code>%USERPROFILE%\.bcv-scraper</code>.</p>
 
-    <h2>Contacto</h2>
-    <p>Para preguntas o reportes, abre un issue en el <a href="https://github.com/cris0d3v/BCV-SCRAPER/issues" target="_blank" rel="noopener">repositorio</a>. No recogemos correos desde esta web.</p>
+    <h2>¿Necesitas ayuda?</h2>
+    <p>Abre un issue en el <a href="https://github.com/cris0d3v/BCV-SCRAPER/issues" target="_blank" rel="noopener">repositorio</a>. No recogemos correos desde esta web.</p>
   </div>
 </BaseLayout>

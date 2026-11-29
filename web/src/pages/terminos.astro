@@ -2,49 +2,48 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Términos y servicio · la-tasita-de-hoy" description="Reglas de uso de BCV-SCRAPER y límites de las tasas publicadas.">
+<BaseLayout title="Términos de uso - la-tasita-de-hoy" description="Uso, límites y responsabilidades de la-tasita-de-hoy, un proyecto independiente del BCV.">
   <header class="page-head">
-    <span class="eyebrow">Términos</span>
-    <h1>Términos y servicio</h1>
-    <p class="tagline">Reglas simples: herramientas locales, una consulta diaria por defecto y datos del BCV sin presentarlos como propios.</p>
+    <h1>Términos de uso</h1>
+    <p class="tagline">Todo corre en tu equipo. La consulta diaria es el punto de partida, puedes ampliarla si quieres y las tasas siempre se muestran con su fuente.</p>
   </header>
 
   <div class="prose">
-    <h2>Qué obtienes</h2>
-    <p>Un descargador y librerías de solo lectura para consultar el tipo de cambio de referencia publicado por el BCV. Todo se ejecuta en tu equipo; este proyecto no ofrece una API pública ni un servicio hospedado.</p>
+    <h2>Qué incluye</h2>
+    <p>Un descargador y librerías que solo leen el tipo de cambio de referencia publicado por el BCV. Todo corre en tu equipo; aquí no hay API pública ni servicio hospedado.</p>
 
-    <h2>No estamos afiliados al BCV</h2>
-    <p>la-tasita-de-hoy <strong>no es un proyecto oficial</strong> del Banco Central de Venezuela. No tenemos vínculo, patrocinio ni autorización de esa institución. Las siglas «BCV» pertenecen a su respectivo titular; aquí se usan solo para indicar la fuente pública de los datos.</p>
+    <h2>No somos parte del BCV</h2>
+    <p>la-tasita-de-hoy <strong>no es un proyecto oficial</strong> del Banco Central de Venezuela. No tenemos vínculo, patrocinio ni autorización. Usamos las siglas «BCV» solo para decir de dónde vienen los datos.</p>
 
-    <h2>Uso permitido</h2>
+    <h2>Qué puedes hacer</h2>
     <ul>
       <li>Puedes usar los datos y el código para fines personales, de estudio o de trabajo.</li>
       <li>Si publicas las tasas, indica que la fuente es el Banco Central de Venezuela y muestra la fecha valor.</li>
       <li>No presentes estas cifras como un dato oficial emitido por este proyecto ni como una cotización en tiempo real.</li>
     </ul>
 
-    <h2>Límites de los datos</h2>
-    <p>Solo se extrae el bloque “Tipo de Cambio de Referencia” (USD, EUR, CNY, TRY y RUB) y su fecha valor. Se ignora el bloque obsoleto de 2019. El BCV puede cambiar su portada o publicar tarde; si eso pasa, la caché del día anterior sigue disponible y conviene verificar en la fuente antes de tomar decisiones.</p>
+    <h2>Los datos son una referencia</h2>
+    <p>Solo tomamos el bloque “Tipo de Cambio de Referencia” (USD, EUR, CNY, TRY y RUB) y su fecha valor. Ignoramos el bloque obsoleto de 2019. Si el BCV publica tarde o cambia su portada, la caché del día anterior sigue ahí; verifica la fuente antes de decidir.</p>
     <p>El snapshot es información de referencia, no una promesa de precio ni asesoramiento financiero.</p>
 
-    <h2>Consultas al sitio del BCV</h2>
+    <h2>Visitas al sitio del BCV</h2>
     <p>Por defecto el descargador hace <strong>un GET por día</strong> en <code>America/Caracas</code>, sin reintentos el mismo día y sin opción <code>--force</code>. Respeta <code>Crawl-delay: 10</code>, timeout de 15 s, límite de 2 MB, TLS verificado y envía un User-Agent identificable.</p>
 
-    <h2>Ventanas horarias opcionales</h2>
+    <h2>Horarios extra, si tú los activas</h2>
     <p>Si configuras <code>BCV_SCHEDULE_TIMES</code> con un array JSON de horas <code>HH:MM</code>, cada hora abre una ventana diaria: empieza a esa hora y termina cuando empieza la siguiente. Cada ventana se consulta como máximo una vez al día; antes de la primera hora no hay consulta. Un valor inválido se registra como error en <code>state.json</code> y detiene la ejecución sin hacer peticiones.</p>
     <p><strong>Configurar varios horarios es responsabilidad exclusiva tuya.</strong> Aumenta la frecuencia de acceso al portal del BCV y puede ocasionar bloqueos, limitaciones o suspensión del acceso. Este proyecto no responde por esas consecuencias ni por el uso que hagas de las tasas. Verifica las condiciones del sitio del BCV antes de activar ventanas adicionales.</p>
 
-    <h2>Tu responsabilidad al acceder al BCV</h2>
+    <h2>Tú decides cuándo usarlo</h2>
     <p>El descargador se ejecuta desde tu equipo y abre la portada del BCV por ti. Tú decides usarlo y debes respetar las condiciones del sitio de destino y dejar de usarlo si el BCV cambia sus reglas. Este proyecto no actúa en tu nombre ante terceros ni obtiene permisos especiales.</p>
 
-    <h2>Archivos y responsabilidad</h2>
+    <h2>Tus archivos y los límites</h2>
     <p>La caché y el estado viven en <code>~/.bcv-scraper/</code>. Puedes moverla o borrarla; consulta la <a href="/privacidad">política de privacidad</a>.</p>
     <p>El código se entrega tal cual, sin garantías. No respondemos por pérdidas económicas, diferencias cambiarias, errores contables ni daños indirectos derivados de tasas desactualizadas o fallos de lectura. Verifica siempre en la fuente antes de usar una tasa en algo crítico.</p>
 
-    <h2>Licencia del código</h2>
+    <h2>Licencia</h2>
     <p>El código se publica bajo licencia <a href="https://github.com/cris0d3v/BCV-SCRAPER/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Puedes usarlo, modificarlo y redistribuirlo conservando el aviso de copyright y la licencia. El software se entrega sin garantía, según indica esa licencia.</p>
 
-    <h2>Cambios</h2>
-    <p>Si el BCV cambia el formato de su página, el parser puede dejar de funcionar. Reporta el caso en el <a href="https://github.com/cris0d3v/BCV-SCRAPER/issues" target="_blank" rel="noopener">repositorio</a> con la fecha y el mensaje de error; así se corrige sin aumentar las consultas.</p>
+    <h2>Si el BCV cambia su página</h2>
+    <p>El parser puede dejar de funcionar. Reporta el caso en el <a href="https://github.com/cris0d3v/BCV-SCRAPER/issues" target="_blank" rel="noopener">repositorio</a> con la fecha y el mensaje de error; así se corrige sin aumentar las consultas.</p>
   </div>
 </BaseLayout>

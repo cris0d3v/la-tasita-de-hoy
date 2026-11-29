@@ -3,15 +3,19 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import RatesSection from '../components/RatesSection.astro';
+import DesignSection from '../components/DesignSection.astro';
+import InstallSection from '../components/InstallSection.astro';
+import ApiSection from '../components/ApiSection.astro';
 import example from '../../../data/example-snapshot.json';
 
-const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
 const cacheDir = process.env.BCV_CACHE_DIR || join(homedir(), '.bcv-scraper', 'cache');
 const candidates = process.env.BCV_CACHE_FILE
   ? [process.env.BCV_CACHE_FILE]
   : existsSync(cacheDir)
     ? readdirSync(cacheDir)
-        .filter((name) => /^bcv-\d{4}-\d{2}-\d{2}\.json$/.test(name))
+        .filter((name: string) => /^bcv-\d{4}-\d{2}-\d{2}\.json$/.test(name))
         .sort()
         .reverse()
         .map((name) => join(cacheDir, name))
@@ -26,151 +30,12 @@ for (const candidate of candidates) {
     break;
   } catch {}
 }
-
-const currencyNames: Record<string, string> = {
-  USD: 'Dólar estadounidense',
-  EUR: 'Euro',
-  CNY: 'Yuan chino',
-  TRY: 'Lira turca',
-  RUB: 'Rublo ruso',
-};
-const rates = Object.entries(snapshot.rates as Record<string, number>);
-
-const installers = [
-  { lang: 'Python', command: 'python -m pip install ./lib/python', guide: 'lib/python/INSTALL.md' },
-  { lang: 'JS / TypeScript', command: 'npm install ./lib/js', guide: 'lib/js/INSTALL.md' },
-  { lang: 'C#', command: 'dotnet add MiApp.csproj reference lib/csharp/BcvScraper/BcvScraper.csproj', guide: 'lib/csharp/INSTALL.md' },
-  { lang: 'Java', command: 'mvn -f lib/java/pom.xml install', guide: 'lib/java/INSTALL.md' },
-  { lang: 'Kotlin', command: 'mvn -f lib/kotlin/pom.xml install', guide: 'lib/kotlin/INSTALL.md' },
-  { lang: 'PowerShell', command: 'pwsh -NoProfile -File lib/powershell/install.ps1', guide: 'lib/powershell/INSTALL.md' },
-  { lang: 'Bash / cmd', command: 'bash lib/bash/install.sh', guide: 'lib/bash/INSTALL.md' },
-  { lang: 'Rust', command: 'cargo add la-tasita-de-hoy --path ./lib/rust', guide: 'lib/rust/INSTALL.md' },
-  { lang: 'Go', command: 'go mod edit -replace=la-tasita-de-hoy=./lib/go', guide: 'lib/go/INSTALL.md' },
-  { lang: 'PHP', command: 'composer config repositories.bcv path ../BCV-SCRAPER/lib/php && composer require cris0d3v/la-tasita-de-hoy:@dev', guide: 'lib/php/INSTALL.md' },
-  { lang: 'Laravel', command: 'composer config repositories.bcv-php path ../BCV-SCRAPER/lib/php && composer config repositories.bcv-laravel path ../BCV-SCRAPER/lib/laravel && composer require cris0d3v/la-tasita-de-hoy-laravel:@dev', guide: 'lib/laravel/INSTALL.md' },
-];
-
-const api = [
-  ['getSnapshot()', 'Snapshot del día o null.', 'lectura'],
-  ['getRate(código)', 'Tasa de una divisa o null.', 'lectura'],
-  ['getUsdRate()', 'Atajo para getRate("USD").', 'lectura'],
-  ['getValueDate()', 'Fecha valor YYYY-MM-DD.', 'lectura'],
-  ['refresh()', 'Delegación en el descargador único.', 'descarga'],
-];
-
-const steps = [
-  { title: 'Descarga única', text: 'Un solo GET diario en hora de Caracas. Sin --force, sin reintentos el mismo día y con User-Agent identificable.' },
-  { title: 'Caché compartida', text: 'Un JSON por día en ~/.bcv-scraper/cache/. Los ETag evitan volver a descargar contenido si no cambió.' },
-  { title: 'Clientes lectores', text: 'Ninguna librería abre HTTP. Solo leen el snapshot y delegan refresh() en el descargador.' },
-];
 ---
 
-<BaseLayout title="la-tasita-de-hoy · tipo de cambio del BCV en 11 lenguajes">
-  <header class="hero" id="inicio">
-    <div>
-      <span class="eyebrow">Tipo de cambio de referencia · Venezuela</span>
-      <h1 class="brand">la-tasita<span>-de-hoy</span></h1>
-      <p class="tagline">Un descargador, una consulta al día y clientes de solo lectura en once lenguajes. Todos leen la misma caché; ninguno suplanta a un navegador.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#instalar">Instalar librería</a>
-        <a class="btn" href="#tasas">Ver tasas ↓</a>
-      </div>
-    </div>
-    <aside class="hero-card" aria-label="Regla de consulta">
-      <span class="pill">1 GET / día · sin reintentos</span>
-      <p class="hero-card-text">Sin reintentos el mismo día, sin <code>--force</code> y con <code>Crawl-delay: 10</code>.</p>
-      <div class="hero-card-foot">11 lenguajes · 1 descargador · 0 HTTP en los clientes</div>
-    </aside>
-  </header>
-
-  <section id="tasas">
-    <div class="section-head">
-      <span class="kicker">Snapshot</span>
-      <h2>Tipo de cambio de referencia</h2>
-    </div>
-    <p class="note">
-      <span class="source-badge">{fromCache ? 'Caché local' : 'Ejemplo'}</span>
-      {fromCache ? 'Snapshot leído de este equipo (sin consultar al BCV).' : 'Datos de ejemplo del repositorio (sin consultar al BCV).'}
-    </p>
-    <div class="rates">
-      {
-        rates.map(([code, value]) => (
-          <div class="card">
-            <div class="code">{code}</div>
-            <div class="value">{String(value)}</div>
-            <div class="card-name">{currencyNames[code] ?? 'Divisa'}</div>
-          </div>
-        ))
-      }
-    </div>
-    <div class="meta">
-      <span class="chip">Fecha valor <strong>{snapshot.valueDate}</strong></span>
-      <span class="chip">Actualizado <strong>{snapshot.fetchedAt}</strong></span>
-      <span class="chip">Moneda <strong>{snapshot.currency}</strong></span>
-      <span class="chip">Esquema <strong>v{snapshot.schemaVersion}</strong></span>
-    </div>
-  </section>
-
-  <section id="diseno">
-    <div class="section-head">
-      <span class="kicker">Diseño</span>
-      <h2>Cómo funciona</h2>
-    </div>
-    <div class="steps">
-      {
-        steps.map((step) => (
-          <div class="step">
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section id="instalar">
-    <div class="section-head">
-      <span class="kicker">Instalación</span>
-      <h2>Instalar un lenguaje</h2>
-    </div>
-    <p class="note">No hay paquetes publicados: se instala desde la ruta local del repo. Elige solo el que necesites.</p>
-    <div class="installers">
-      {
-        installers.map((item) => (
-          <div class="install">
-            <div class="install-head">
-              <h3>{item.lang}</h3>
-              <button type="button" data-copy={item.command}>Copiar</button>
-            </div>
-            <code>{item.command}</code>
-            <a href={`${url}/blob/main/${item.guide}`}>Ver guía ↗</a>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section id="api">
-    <div class="section-head">
-      <span class="kicker">Referencia</span>
-      <h2>API uniforme</h2>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Función</th><th>Qué hace</th><th>Tipo</th></tr></thead>
-        <tbody>
-          {
-            api.map(([name, description, kind]) => (
-              <tr>
-                <td><code>{name}</code></td>
-                <td>{description}</td>
-                <td><span class={`tag ${kind}`}>{kind}</span></td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Para actualizar, configura <code>BCV_CORE</code> o <code>BCV_FETCH_COMMAND</code>. El descargador aplica la regla de una consulta diaria con User-Agent identificable y respeta <code>BCV_CONTACT</code>.</p>
-  </section>
+<BaseLayout title="Tasas del BCV para tus proyectos" description="Lee las tasas del BCV desde tu lenguaje. Todo se queda en tu equipo.">
+  <Hero />
+  <RatesSection snapshot={snapshot} fromCache={fromCache} />
+  <DesignSection />
+  <InstallSection />
+  <ApiSection />
 </BaseLayout>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Ícono LaTasitaDeHoy">
+  <defs>
+    <linearGradient id="cupGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="coffeeGradIcon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+  </defs>
+
+  
+  <circle cx="64" cy="64" r="58" fill="#FFFBEB" stroke="#FCD34D" stroke-width="3" />
+
+  
+  <ellipse cx="60" cy="102" rx="28" ry="4.5" fill="#78350F" opacity="0.15" />
+
+  
+  <path d="M51 33 C47 25, 57 21, 53 13" fill="none" stroke="#D97706" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M64 31 C60 24, 69 20, 65 12" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+
+  
+  <path d="M88 53 H96 C104 53, 109 59, 109 67 C109 75, 104 81, 95 81 H86" fill="none" stroke="#D97706" stroke-width="6" stroke-linecap="round" />
+  <path d="M88 53 H96 C104 53, 109 59, 109 67 C109 75, 104 81, 95 81 H86" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" />
+
+  
+  <path d="M30 48 H90 V68 C90 87, 77 98, 60 98 C43 98, 30 87, 30 68 Z" fill="url(#cupGradIcon)" stroke="#B45309" stroke-width="3.5" stroke-linejoin="round" />
+
+  
+  <ellipse cx="60" cy="48" rx="30" ry="8" fill="#FEF3C7" stroke="#B45309" stroke-width="3.5" />
+  <ellipse cx="60" cy="49.5" rx="24" ry="5" fill="url(#coffeeGradIcon)" />
+
+  
+  <path d="M37 61 Q60 67 83 61" fill="none" stroke="#92400E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 6" />
+</svg>

@@ -1,0 +1,100 @@
+---
+import bcvHeaderImg from '../assets/images/bcv_header_img.jpg?url';
+---
+
+<header class="hero" id="inicio" style={`--hero-image: url('${bcvHeaderImg}')`}>
+  <canvas class="hero-dither" aria-hidden="true" data-src={bcvHeaderImg}></canvas>
+  <div>
+    <h1 class="brand">la-tasita<span>-de-hoy</span></h1>
+    <p class="tagline">Elige tu lenguaje, instala la librería y lee la tasa del día. No hay servidor ni API de por medio: todo pasa en tu equipo.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#instalar">Instalar librería</a>
+      <a class="btn" href="#tasas">Ver tasas ↓</a>
+    </div>
+  </div>
+  <aside class="hero-card" aria-label="Regla de consulta">
+    <span class="pill">Por defecto, una al día</span>
+    <p class="hero-card-text">La app entra al sitio del BCV una vez al día, en hora de Caracas. Puedes ampliarlo con tus propios horarios, bajo tu responsabilidad. Si falla, no reintenta sola.</p>
+    <div class="hero-card-foot">Once lenguajes, un descargador, cero peticiones en los clientes</div>
+  </aside>
+</header>
+
+<script>
+  const heroCanvas = document.querySelector<HTMLCanvasElement>('.hero-dither');
+  const heroImageSrc = heroCanvas?.dataset.src;
+
+  if (heroCanvas && heroImageSrc) {
+    const bayer = [
+       0, 32,  8, 40,  2, 34, 10, 42,
+      48, 16, 56, 24, 50, 18, 58, 26,
+      12, 44,  4, 36, 14, 46,  6, 38,
+      60, 28, 52, 20, 62, 30, 54, 22,
+       3, 35, 11, 43,  1, 33,  9, 41,
+      51, 19, 59, 27, 49, 17, 57, 25,
+      15, 47,  7, 39, 13, 45,  5, 37,
+      63, 31, 55, 23, 61, 29, 53, 21,
+    ];
+    const hexToRgb = (value: string) => {
+      const hex = value.replace('#', '').trim();
+      return [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16),
+      ];
+    };
+
+    let resizeTimer = 0;
+    const paint = () => {
+      const image = new Image();
+      image.src = heroImageSrc;
+      image.onload = () => {
+        const { width, height } = heroCanvas.getBoundingClientRect();
+        if (!width || !height) return;
+
+        const cell = 3;
+        const cols = Math.max(1, Math.ceil(width / cell));
+        const rows = Math.max(1, Math.ceil(height / cell));
+        heroCanvas.width = cols;
+        heroCanvas.height = rows;
+
+        const context = heroCanvas.getContext('2d');
+        if (!context) return;
+
+        const ratio = Math.max(cols / image.naturalWidth, rows / image.naturalHeight);
+        const drawWidth = image.naturalWidth * ratio;
+        const drawHeight = image.naturalHeight * ratio;
+        context.drawImage(image, (cols - drawWidth) / 2, (rows - drawHeight) / 2, drawWidth, drawHeight);
+
+        const frame = context.getImageData(0, 0, cols, rows);
+        const styles = getComputedStyle(document.documentElement);
+        const dark = hexToRgb(styles.getPropertyValue('--dither-dark'));
+        const light = hexToRgb(styles.getPropertyValue('--dither-light'));
+        const pixels = frame.data;
+
+        for (let y = 0; y < rows; y += 1) {
+          for (let x = 0; x < cols; x += 1) {
+            const offset = (y * cols + x) * 4;
+            const luminance = 0.299 * pixels[offset] + 0.587 * pixels[offset + 1] + 0.114 * pixels[offset + 2];
+            const threshold = ((bayer[(y % 8) * 8 + (x % 8)] + 0.5) / 64) * 255;
+            const color = luminance > threshold ? light : dark;
+            pixels[offset] = color[0];
+            pixels[offset + 1] = color[1];
+            pixels[offset + 2] = color[2];
+            pixels[offset + 3] = 255;
+          }
+        }
+        context.putImageData(frame, 0, 0);
+      };
+    };
+
+    paint();
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(paint, 150);
+    });
+    new MutationObserver(paint).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+</script>

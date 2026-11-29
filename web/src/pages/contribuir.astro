@@ -2,19 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Contribuir · la-tasita-de-hoy" description="Cómo reportar un error o proponer un cambio sin romper la regla de una consulta diaria.">
+<BaseLayout title="Contribuir - la-tasita-de-hoy" description="Reporta fallos o propón cambios cuidando la consulta diaria por defecto.">
   <header class="page-head">
-    <span class="eyebrow">Contribuir</span>
     <h1>Contribuir</h1>
-    <p class="tagline">Acepto correcciones y mejoras pequeñas. La regla principal se mantiene: un solo GET diario y ninguna librería abriendo red.</p>
+    <p class="tagline">Las correcciones son bienvenidas mientras el proyecto siga siendo local, leve y respetuoso con el BCV.</p>
   </header>
 
   <div class="prose">
-    <h2>Antes de escribir</h2>
-    <p>Revisa el <a href="https://github.com/cris0d3v/BCV-SCRAPER#readme" target="_blank" rel="noopener">README</a> y la caché local. Muchos casos se resuelven leyendo el snapshot de <code>~/.bcv-scraper/cache/</code>; no hace falta consultar al BCV otra vez.</p>
+    <h2>Antes de abrir un issue</h2>
+    <p>Revisa el <a href="https://github.com/cris0d3v/BCV-SCRAPER#readme" target="_blank" rel="noopener">README</a> y tu caché local. Muchas dudas se responden solas leyendo el snapshot de <code>~/.bcv-scraper/cache/</code>; no hace falta consultar al BCV otra vez.</p>
 
-    <h2>Reportar un error</h2>
-    <p>Abre un issue con:</p>
+    <h2>Si algo falla</h2>
+    <p>Abre un issue y cuenta:</p>
     <ul>
       <li>Qué lenguaje o comando usaste y en qué sistema.</li>
       <li>La fecha valor y el mensaje de error exacto.</li>
@@ -22,7 +21,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </ul>
     <p>No pegues datos privados de <code>BCV_CONTACT</code> ni información sensible del equipo.</p>
 
-    <h2>Proponer un cambio</h2>
+    <h2>Si quieres mejorar algo</h2>
     <ul>
       <li>Una rama por tema y commits pequeños con mensaje claro.</li>
       <li>Si cambias el parser, usa la fixture <code>tests/fixtures/bcv_home_2026-11-30.html</code>; las pruebas no deben llamar al BCV.</li>
@@ -30,15 +29,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li>Para tocar el descargador, ejecuta <code>python -m unittest discover -s tests/python</code>.</li>
     </ul>
 
-    <h2>Lo que no acepto</h2>
+    <h2>Lo que se queda fuera</h2>
     <ul>
       <li>Reintentos automáticos el mismo día, <code>--force</code> ni consultas extra por cada lenguaje.</li>
+      <li>Más ventanas por defecto: <code>BCV_SCHEDULE_TIMES</code> debe seguir siendo opcional.</li>
       <li>User-Agent que suplante a un navegador.</li>
       <li>Librerías que hagan HTTP; <code>refresh()</code> debe seguir delegando en el descargador.</li>
       <li>Nuevas secciones que mezclen el bloque obsoleto de 2019 con el tipo de cambio de referencia.</li>
     </ul>
 
-    <h2>Preguntas</h2>
-    <p>Si solo tienes una duda, también puedes abrir un issue. Responderé con una explicación práctica, sin demandas de datos que no sean necesarios.</p>
+    <h2>¿Solo tienes una duda?</h2>
+    <p>También puedes abrir un issue. Responderé con una explicación práctica, sin pedir datos que no hagan falta.</p>
   </div>
 </BaseLayout>

@@ -1,0 +1,90 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+interface Snapshot {
+  source: string;
+  fetchedAt: string;
+  valueDate: string;
+  currency: string;
+  schemaVersion: number;
+  rates: Record<string, number>;
+}
+
+interface Props {
+  snapshot: Snapshot;
+  fromCache: boolean;
+}
+
+const { snapshot, fromCache } = Astro.props;
+const currencyNames: Record<string, string> = {
+  USD: 'Dólar estadounidense',
+  EUR: 'Euro',
+  CNY: 'Yuan chino',
+  TRY: 'Lira turca',
+  RUB: 'Rublo ruso',
+};
+const rates = Object.entries(snapshot.rates);
+const [featuredCode, featuredValue] = rates[0] ?? ['USD', 0];
+const otherRates = rates.slice(1);
+
+const notes = [
+  { title: 'Sin red', text: 'Esta página no consulta al BCV.' },
+  { title: 'Fecha valor', text: 'El día al que corresponde la tasa.' },
+  { title: 'Una fuente', text: 'El mismo JSON para todos los lenguajes.' },
+];
+---
+
+<section id="tasas">
+  <SectionHeading kicker="Datos" title="Tipo de cambio de referencia" />
+
+  <div class="rate-board">
+    <div class="board-bar">
+      <span class="board-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="board-title">snapshot.json</span>
+      <span class:list={['board-status', fromCache ? 'is-local' : 'is-example']}>{fromCache ? 'caché local' : 'ejemplo'}</span>
+    </div>
+
+    <div class="board-prompt">
+      <span class="prompt-sigil">$</span>
+      <code>getSnapshot()</code>
+    </div>
+
+    <div class="rate-featured">
+      <span class="featured-label">Divisa de referencia</span>
+      <div class="featured-code">{featuredCode}</div>
+      <div class="featured-value">{String(featuredValue)}</div>
+      <div class="featured-name">{currencyNames[featuredCode] ?? 'Divisa'}</div>
+    </div>
+
+    <div class="rate-list">
+      {
+        otherRates.map(([code, value]) => (
+          <div class="rate-row">
+            <span class="row-code">{code}</span>
+            <span class="row-name">{currencyNames[code] ?? 'Divisa'}</span>
+            <span class="row-value">{String(value)}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="board-foot">
+      <span>fecha valor <strong>{snapshot.valueDate}</strong></span>
+      <span>actualizado <strong>{snapshot.fetchedAt}</strong></span>
+      <span>moneda <strong>{snapshot.currency}</strong></span>
+      <span>esquema <strong>v{snapshot.schemaVersion}</strong></span>
+      <a href={snapshot.source} target="_blank" rel="noopener">fuente ↗</a>
+    </div>
+  </div>
+
+  <div class="rate-notes">
+    {
+      notes.map((note) => (
+        <div class="rate-note">
+          <strong>{note.title}</strong>
+          <p>{note.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

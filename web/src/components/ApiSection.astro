@@ -1,0 +1,65 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
+const api = [
+  ['getSnapshot()', 'Todas las tasas del día.', 'lectura'],
+  ['getRate(código)', 'La tasa de una divisa.', 'lectura'],
+  ['getUsdRate()', 'Solo la tasa del dólar.', 'lectura'],
+  ['getValueDate()', 'La fecha de esas tasas.', 'lectura'],
+  ['refresh()', 'Pide una actualización al descargador.', 'descarga'],
+];
+const jsonExample = {
+  schemaVersion: 1,
+  valueDate: '2026-11-30',
+  currency: 'VES',
+  rates: { USD: 928.5454, EUR: 1016.30222575 },
+};
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const highlightedJson = escapeHtml(JSON.stringify(jsonExample, null, 2)).replace(
+  /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
+  (match, string: string | undefined, colon: string | undefined, literal: string | undefined, number: string | undefined) => {
+    if (string) {
+      return colon
+        ? `<span class="json-key">${string}</span>${colon}`
+        : `<span class="json-string">${string}</span>`;
+    }
+    if (literal) return `<span class="json-literal">${literal}</span>`;
+    if (number) return `<span class="json-number">${number}</span>`;
+    return match;
+  },
+);
+---
+
+<section id="api">
+  <SectionHeading kicker="Referencia" title="API uniforme" />
+  <p class="note">Cinco funciones, mismo contrato en cada librería. Las de lectura nunca abren red.</p>
+  <div class="section-split">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Función</th><th>Qué hace</th><th>Tipo</th></tr></thead>
+        <tbody>
+          {
+            api.map(([name, description, kind]) => (
+              <tr>
+                <td><code>{name}</code></td>
+                <td>{description}</td>
+                <td><span class={`tag ${kind}`}>{kind}</span></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="table-note">Por defecto hay una consulta diaria. Si abres ventanas con <code>BCV_SCHEDULE_TIMES</code>, la frecuencia la controlas tú. Para actualizar, apunta <code>BCV_CORE</code> o <code>BCV_FETCH_COMMAND</code> al descargador; el User-Agent respeta <code>BCV_CONTACT</code>.</p>
+    </div>
+    <aside class="aside-card">
+      <span class="aside-label">Contrato</span>
+      <h3>Formato del snapshot</h3>
+      <pre class="json-block"><code set:html={highlightedJson}></code></pre>
+      <a class="aside-link" href={`${url}/blob/main/data/example-snapshot.json`}>Archivo de ejemplo ↗</a>
+    </aside>
+  </div>
+</section>

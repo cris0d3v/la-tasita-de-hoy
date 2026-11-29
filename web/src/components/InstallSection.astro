@@ -1,0 +1,219 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import pythonIcon from '../assets/svgs/python.svg?url';
+import javascriptIcon from '../assets/svgs/javascript.svg?url';
+import csharpIcon from '../assets/svgs/csharp.svg?url';
+import javaIcon from '../assets/svgs/java.svg?url';
+import kotlinIcon from '../assets/svgs/kotlin.svg?url';
+import powershellIcon from '../assets/svgs/powershell.svg?url';
+import bashIcon from '../assets/svgs/bash-2.svg?url';
+import rustIcon from '../assets/svgs/rust.svg?url';
+import goIcon from '../assets/svgs/go.svg?url';
+import phpIcon from '../assets/svgs/php.svg?url';
+import laravelIcon from '../assets/svgs/laravel.svg?url';
+
+const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const highlightCode = (value: string) =>
+  escapeHtml(value).replace(
+    /(https?:\/\/[^\s'"`]+)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(?<![\w-])(--?[A-Za-z][\w-]*)|\b(\d+(?:\.\d+)*)\b|(\$[A-Za-z_]\w*)|(?<![\w./\\-])(Import-Module|Get-BcvUsdRate|import|using|install|python|from|console|print|echo|use|val|var|let|const|new|return|public|static|decimal|BigDecimal|None|null|true|false|source|Install-Module|dotnet|cargo|composer|npm|git|go|bash|pwsh)\b|\b([A-Za-z_]\w*)(?=\()/g,
+    (match, link: string | undefined, string: string | undefined, flag: string | undefined, number: string | undefined, variable: string | undefined, keyword: string | undefined, fn: string | undefined) => {
+      if (link) return `<span class="code-link">${link}</span>`;
+      if (string) return `<span class="code-string">${string}</span>`;
+      if (flag) return `<span class="code-flag">${flag}</span>`;
+      if (number) return `<span class="code-number">${number}</span>`;
+      if (variable) return `<span class="code-variable">${variable}</span>`;
+      if (keyword) return `<span class="code-keyword">${keyword}</span>`;
+      if (fn) return `<span class="code-fn">${fn}</span>`;
+      return match;
+    },
+  );
+
+interface Installer {
+  id: string;
+  lang: string;
+  icon: string;
+  command: string;
+  guide: string;
+  usage: string;
+  note?: string;
+}
+
+const installers: Installer[] = [
+  {
+    id: 'python',
+    lang: 'Python',
+    icon: pythonIcon,
+    command: 'python -m pip install la-tasita-de-hoy',
+    guide: 'lib/python/INSTALL.md',
+    usage: 'from bcv_scraper import get_usd_rate\n\nprint(get_usd_rate())',
+  },
+  {
+    id: 'js',
+    lang: 'JS / TypeScript',
+    icon: javascriptIcon,
+    command: 'npm install la-tasita-de-hoy',
+    guide: 'lib/js/INSTALL.md',
+    usage: "import { getUsdRate } from 'la-tasita-de-hoy';\n\nconsole.log(getUsdRate());",
+  },
+  {
+    id: 'csharp',
+    lang: 'C#',
+    icon: csharpIcon,
+    command: 'dotnet add package la-tasita-de-hoy',
+    guide: 'lib/csharp/INSTALL.md',
+    usage: 'using BcvScraper;\n\nConsole.WriteLine(Bcv.GetUsdRate());',
+  },
+  {
+    id: 'java',
+    lang: 'Java',
+    icon: javaIcon,
+    command: 'mvn dependency:get -Dartifact=dev.bcv.scraper:la-tasita-de-hoy:1.0.0',
+    guide: 'lib/java/INSTALL.md',
+    usage: 'BigDecimal usd = BcvScraper.getRate("USD");',
+  },
+  {
+    id: 'kotlin',
+    lang: 'Kotlin',
+    icon: kotlinIcon,
+    command: 'mvn dependency:get -Dartifact=dev.bcv.scraper:la-tasita-de-hoy-kotlin:1.0.0',
+    guide: 'lib/kotlin/INSTALL.md',
+    usage: 'val usd = BcvScraper.getUsdRate()',
+  },
+  {
+    id: 'powershell',
+    lang: 'PowerShell',
+    icon: powershellIcon,
+    command: 'Install-Module -Name LaTasitaDeHoy -Scope CurrentUser',
+    guide: 'lib/powershell/INSTALL.md',
+    usage: 'Import-Module LaTasitaDeHoy\n\nGet-BcvUsdRate',
+  },
+  {
+    id: 'bash',
+    lang: 'Bash / cmd',
+    icon: bashIcon,
+    command: 'git clone https://github.com/cris0d3v/BCV-SCRAPER.git && bash BCV-SCRAPER/lib/bash/install.sh',
+    guide: 'lib/bash/INSTALL.md',
+    usage: 'source ~/.bcv-scraper/bcv.sh\n\nbcv_usd_rate',
+    note: 'Bash y cmd no tienen paquete en un registro público. Esta opción usa el instalador del repositorio.',
+  },
+  {
+    id: 'rust',
+    lang: 'Rust',
+    icon: rustIcon,
+    command: 'cargo add la-tasita-de-hoy',
+    guide: 'lib/rust/INSTALL.md',
+    usage: 'let usd = bcv_scraper::get_usd_rate(None)?;',
+  },
+  {
+    id: 'go',
+    lang: 'Go',
+    icon: goIcon,
+    command: 'git clone https://github.com/cris0d3v/BCV-SCRAPER.git && go mod edit -replace=la-tasita-de-hoy=./BCV-SCRAPER/lib/go',
+    guide: 'lib/go/INSTALL.md',
+    usage: 'usd, err := bcv.GetUsdRate("")',
+    note: 'Go todavía no tiene una ruta pública de importación. Esta opción usa el módulo desde el repositorio.',
+  },
+  {
+    id: 'php',
+    lang: 'PHP',
+    icon: phpIcon,
+    command: 'composer require cris0d3v/la-tasita-de-hoy',
+    guide: 'lib/php/INSTALL.md',
+    usage: 'use BcvScraper\\Client;\n\necho Client::getUsdRate();',
+  },
+  {
+    id: 'laravel',
+    lang: 'Laravel',
+    icon: laravelIcon,
+    command: 'composer require cris0d3v/la-tasita-de-hoy-laravel',
+    guide: 'lib/laravel/INSTALL.md',
+    usage: 'use BcvScraper\\Laravel\\Facades\\BcvScraper;\n\n$tasa = BcvScraper::getUsdRate();',
+  },
+];
+---
+
+<section id="instalar">
+  <SectionHeading kicker="Paquetes" title="Elige tu lenguaje" />
+  <p class="note">Selecciona una pestaña, copia el comando y listo. Las librerías leen la caché de tu equipo: no piden claves ni abren red por su cuenta.</p>
+  <div class="install-tabs">
+    <div class="tab-list" role="tablist" aria-label="Lenguajes disponibles">
+      {
+        installers.map((item, index) => (
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id={`tab-${item.id}`}
+            aria-controls={`panel-${item.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? '0' : '-1'}
+          >
+            <img class="tab-icon" src={item.icon} width="16" height="16" alt="" aria-hidden="true" />
+            {item.lang}
+          </button>
+        ))
+      }
+    </div>
+    {
+      installers.map((item, index) => (
+        <div
+          class="tab-panel"
+          role="tabpanel"
+          id={`panel-${item.id}`}
+          aria-labelledby={`tab-${item.id}`}
+          hidden={index !== 0}
+        >
+          <div class="panel-head">
+            <h3 class="panel-title">{item.lang}</h3>
+            <button type="button" data-copy={item.command}>Copiar comando</button>
+          </div>
+          <code class="panel-command" set:html={highlightCode(item.command)}></code>
+          {item.note ? <p class="panel-note">{item.note}</p> : null}
+          <div class="panel-usage">
+            <div class="usage-head">
+              <span>Uso mínimo</span>
+              <button type="button" data-copy={item.usage}>Copiar</button>
+            </div>
+            <code class="panel-command" set:html={highlightCode(item.usage)}></code>
+          </div>
+          <a class="panel-guide" href={`${url}/blob/main/${item.guide}`}>Ver guía ↗</a>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
+  const selectTab = (tab: HTMLButtonElement) => {
+    for (const item of tabs) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(item.getAttribute('aria-controls') ?? '');
+      if (panel) panel.hidden = !active;
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+
+      event.preventDefault();
+      tabs[next]?.focus();
+      tabs[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      selectTab(tabs[next]!);
+    });
+  });
+</script>

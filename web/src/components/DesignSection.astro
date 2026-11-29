@@ -1,0 +1,42 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const steps = [
+  { title: 'Una al día por defecto', text: 'La app entra a la portada del BCV una vez al día. No hay botón para forzarla ni reintentos automáticos. Si necesitas más momentos, puedes ampliar las ventanas con BCV_SCHEDULE_TIMES, bajo tu responsabilidad.' },
+  { title: 'Un archivo compartido', text: 'Cada día se guarda un JSON en ~/.bcv-scraper/cache/. Todas las librerías leen ese mismo archivo.' },
+  { title: 'Igual en todos los lenguajes', text: 'Python, JS, C#, Java y los demás usan las mismas funciones. Si pides refresh(), se lo pasan a la app que descarga.' },
+];
+---
+
+<section id="diseno">
+  <SectionHeading kicker="Proceso" title="Cómo funciona" />
+  <p class="note">Como una librería bien documentada: contrato de datos claro, API pequeña y una regla de red que no cambia entre lenguajes.</p>
+  <div class="flow" aria-label="Ruta de los datos">
+    <div class="flow-node">
+      <strong>BCV</strong>
+      <small>Portada oficial</small>
+    </div>
+    <div class="flow-node">
+      <strong>Descargador</strong>
+      <small>Una lectura al día</small>
+    </div>
+    <div class="flow-node">
+      <strong>Caché JSON</strong>
+      <small>Un archivo por día</small>
+    </div>
+    <div class="flow-node">
+      <strong>Tu lenguaje</strong>
+      <small>Solo lectura local</small>
+    </div>
+  </div>
+  <div class="steps">
+    {
+      steps.map((step) => (
+        <div class="step">
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

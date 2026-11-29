@@ -1,13 +1,14 @@
 ---
 import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const { title, description = 'Librerías de solo lectura para el tipo de cambio de referencia del BCV, con una sola consulta diaria.' } = Astro.props;
-const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
+const { title, description = 'Tasas del BCV para leer desde tu lenguaje, sin depender de un servidor.' } = Astro.props;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
 const section = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 ---
@@ -31,55 +32,13 @@ const section = (id: string) => (isHome ? `#${id}` : `/#${id}`);
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
 
-    <nav class="navbar" aria-label="Navegación principal">
-      <div class="nav-inner">
-        <a class="nav-brand" href={isHome ? '#inicio' : '/'}>la-tasita<span>-de-hoy</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">☰</button>
-        <div class="nav-links" id="nav-links">
-          <a href={section('tasas')}>Tasas</a>
-          <a href={section('diseno')}>Cómo funciona</a>
-          <a href={section('instalar')}>Instalar</a>
-          <a href={section('api')}>API</a>
-          <a href="/contribuir">Contribuir</a>
-        </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema">☾</button>
-        <a class="nav-github" href={url} target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </nav>
+    <Navbar isHome={isHome} section={section} />
 
     <main id="contenido" class="container">
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="nav-brand" href={isHome ? '#inicio' : '/'}>la-tasita<span>-de-hoy</span></a>
-          <span class="pill">1 GET / día</span>
-        </div>
-        <nav class="footer-links" aria-label="Enlaces del pie">
-          <div class="footer-group">
-            <span>Proyecto</span>
-            <a href={url} target="_blank" rel="noopener">Repositorio ↗</a>
-            <a href={`${url}/blob/main/README.md`}>README ↗</a>
-          </div>
-          <div class="footer-group">
-            <span>Legal</span>
-            <a href="/privacidad">Privacidad</a>
-            <a href="/terminos">Términos</a>
-          </div>
-          <div class="footer-group">
-            <span>Comunidad</span>
-            <a href="/contribuir">Contribuir</a>
-            <a href={`${url}/issues`} target="_blank" rel="noopener">Issues ↗</a>
-          </div>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>2026 · la-tasita-de-hoy</span>
-        <a href={section('inicio')}>Volver arriba ↑</a>
-      </div>
-    </footer>
+    <Footer isHome={isHome} section={section} />
 
     <script>
       document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
@@ -101,10 +60,7 @@ const section = (id: string) => (isHome ? `#${id}` : `/#${id}`);
       const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');
       const paintTheme = (theme: 'light' | 'dark') => {
         root.dataset.theme = theme;
-        if (themeButton) {
-          themeButton.textContent = theme === 'dark' ? '☀' : '☾';
-          themeButton.setAttribute('aria-label', theme === 'dark' ? 'Usar modo claro' : 'Usar modo oscuro');
-        }
+        themeButton?.setAttribute('aria-label', theme === 'dark' ? 'Usar modo claro' : 'Usar modo oscuro');
       };
       paintTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
       themeButton?.addEventListener('click', () => {
