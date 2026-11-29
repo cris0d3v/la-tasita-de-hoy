@@ -7,8 +7,74 @@
   <artifactId>la-tasita-de-hoy</artifactId>
   <version>1.0.0</version>
   <packaging>jar</packaging>
+  <name>la-tasita-de-hoy</name>
+  <description>Cliente Java de solo lectura del tipo de cambio de referencia del BCV</description>
+  <url>https://github.com/cris0d3v/BCV-SCRAPER</url>
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>Cristian Martínez</name>
+      <url>https://github.com/cris0d3v</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:git://github.com/cris0d3v/BCV-SCRAPER.git</connection>
+    <developerConnection>scm:git:git@github.com:cris0d3v/BCV-SCRAPER.git</developerConnection>
+    <url>https://github.com/cris0d3v/BCV-SCRAPER</url>
+    <tag>HEAD</tag>
+  </scm>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
+  <distributionManagement>
+    <snapshotRepository>
+      <id>central</id>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+    </snapshotRepository>
+  </distributionManagement>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals><goal>jar-no-fork</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.11.2</version>
+        <configuration>
+          <doclint>none</doclint>
+        </configuration>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals><goal>jar</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.sonatype.central</groupId>
+        <artifactId>central-publishing-maven-plugin</artifactId>
+        <version>0.8.0</version>
+        <extensions>true</extensions>
+        <configuration>
+          <publishingServerId>central</publishingServerId>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>
