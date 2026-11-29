@@ -13,6 +13,7 @@ const snapshot: BcvSnapshot | null = getSnapshot('data/example-snapshot.json');
 const rate: number | null = getRate(code);
 const usd: number | null = getUsdRate();
 const date: string | null = getValueDate();
-const fresh: BcvSnapshot = refresh();
+// ? Solo se comprueba la firma: ejecutar refresh() consultaria la red.
+const refresher: () => BcvSnapshot = refresh;
 
-void [snapshot, rate, usd, date, fresh];
+void [snapshot, rate, usd, date, refresher];
