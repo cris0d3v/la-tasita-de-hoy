@@ -5,5 +5,20 @@
     <Nullable>enable</Nullable>
     <RootNamespace>BcvScraper</RootNamespace>
     <AssemblyName>BcvScraper</AssemblyName>
+
+    <IsPackable>true</IsPackable>
+    <PackageId>BcvScraper</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Cristian Martínez</Authors>
+    <Description>Lector local y de solo lectura del tipo de cambio de referencia del BCV. Sin HTTP en el cliente.</Description>
+    <PackageTags>bcv;venezuela;tipo-de-cambio;snapshot</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/cris0d3v/BCV-SCRAPER</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>

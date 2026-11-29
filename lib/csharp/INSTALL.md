@@ -1,18 +1,48 @@
-# Instalar el cliente C#
+# Instalar y empaquetar el cliente C#
 
-No hay paquete publicado en NuGet: se añade como referencia de proyecto local.
+El paquete `BcvScraper` es independiente: no incluye ni referencia otras carpetas del repositorio.
+
+## Desde el proyecto local
 
 ```bash
 dotnet add MiApp.csproj reference ../BCV-SCRAPER/lib/csharp/BcvScraper/BcvScraper.csproj
 ```
 
-Sin paquetes NuGet adicionales; destino `net8.0`.
+## Generar el paquete NuGet local
+
+Desde la raíz del repo:
+
+```bash
+dotnet pack lib/csharp/BcvScraper/BcvScraper.csproj -c Release --output ./nupkgs
+```
+
+Debe aparecer `./nupkgs/BcvScraper.0.1.0.nupkg`. El `README.md` del paquete se toma solo de `lib/csharp/BcvScraper/README.md`.
+
+## Probar la instalación local en otro proyecto
+
+Desde la raíz del repo:
+
+```bash
+dotnet new console -o demo-csharp
+dotnet add demo-csharp/demo-csharp.csproj package BcvScraper --version 0.1.0 --source ./nupkgs
+dotnet run --project demo-csharp
+```
+
+Dentro de `demo-csharp/Program.cs`:
 
 ```csharp
 using BcvScraper;
 
-var usd = Bcv.GetUsdRate();
-Bcv.Refresh();
+Console.WriteLine(Bcv.GetUsdRate());
 ```
 
-Leer no requiere Python. Para `Refresh()`, define `BCV_CORE` si el repo no está junto al proyecto.
+Leer no requiere Python. Para `Refresh()`, define `BCV_CORE` o `BCV_FETCH_COMMAND`; el paquete no contiene el descargador.
+
+## Publicar en NuGet.org
+
+```powershell
+$env:NUGET_API_KEY = "tu-api-key"
+dotnet nuget push ./nupkgs/BcvScraper.0.1.0.nupkg --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
+```
+
+La licencia declarada es MIT y el repositorio está en `https://github.com/cris0d3v/BCV-SCRAPER`.
