@@ -13,6 +13,7 @@ import phpIcon from '../assets/svgs/php.svg?url';
 import laravelIcon from '../assets/svgs/laravel.svg?url';
 
 const url = 'https://github.com/cris0d3v/la-tasita-de-hoy';
+const cloneCommand = 'git clone https://github.com/cris0d3v/la-tasita-de-hoy.git\ncd la-tasita-de-hoy';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -47,7 +48,7 @@ const installers: Installer[] = [
     id: 'python',
     lang: 'Python',
     icon: pythonIcon,
-    command: 'python -m pip install la-tasita-de-hoy',
+    command: 'python -m pip install ./lib/python',
     guide: 'lib/python/INSTALL.md',
     usage: 'from bcv_scraper import get_usd_rate\n\nprint(get_usd_rate())',
   },
@@ -55,7 +56,7 @@ const installers: Installer[] = [
     id: 'js',
     lang: 'JS / TypeScript',
     icon: javascriptIcon,
-    command: 'npm install la-tasita-de-hoy',
+    command: 'npm install ./lib/js',
     guide: 'lib/js/INSTALL.md',
     usage: "import { getUsdRate } from 'la-tasita-de-hoy';\n\nconsole.log(getUsdRate());",
   },
@@ -63,82 +64,103 @@ const installers: Installer[] = [
     id: 'csharp',
     lang: 'C#',
     icon: csharpIcon,
-    command: 'dotnet add package la-tasita-de-hoy',
+    command: 'dotnet add MiApp.csproj reference ./lib/csharp/BcvScraper/BcvScraper.csproj',
     guide: 'lib/csharp/INSTALL.md',
     usage: 'using BcvScraper;\n\nConsole.WriteLine(Bcv.GetUsdRate());',
+    note: 'Sustituye MiApp.csproj por la ruta a tu proyecto; no hay paquete NuGet publicado.',
   },
   {
     id: 'java',
     lang: 'Java',
     icon: javaIcon,
-    command: 'mvn dependency:get -Dartifact=dev.bcv.scraper:la-tasita-de-hoy:1.0.0',
+    command: 'mvn -f lib/java/pom.xml install',
     guide: 'lib/java/INSTALL.md',
     usage: 'BigDecimal usd = BcvScraper.getRate("USD");',
+    note: 'Luego añade la dependencia dev.bcv.scraper:la-tasita-de-hoy:1.0.0 en tu pom.xml.',
   },
   {
     id: 'kotlin',
     lang: 'Kotlin',
     icon: kotlinIcon,
-    command: 'mvn dependency:get -Dartifact=dev.bcv.scraper:la-tasita-de-hoy-kotlin:1.0.0',
+    command: 'mvn -f lib/kotlin/pom.xml install',
     guide: 'lib/kotlin/INSTALL.md',
     usage: 'val usd = BcvScraper.getUsdRate()',
+    note: 'Luego añade la dependencia dev.bcv.scraper:la-tasita-de-hoy-kotlin:1.0.0 en tu pom.xml.',
   },
   {
     id: 'powershell',
     lang: 'PowerShell',
     icon: powershellIcon,
-    command: 'Install-Module -Name LaTasitaDeHoy -Scope CurrentUser',
+    command: 'pwsh -NoProfile -File ./lib/powershell/install.ps1',
     guide: 'lib/powershell/INSTALL.md',
     usage: 'Import-Module LaTasitaDeHoy\n\nGet-BcvUsdRate',
+    note: 'El módulo no está en PSGallery; el script lo copia a tu ruta de módulos.',
   },
   {
     id: 'bash',
     lang: 'Bash / cmd',
     icon: bashIcon,
-    command: 'git clone https://github.com/cris0d3v/la-tasita-de-hoy.git && bash la-tasita-de-hoy/lib/bash/install.sh',
+    command: 'bash ./lib/bash/install.sh',
     guide: 'lib/bash/INSTALL.md',
-    usage: 'source ~/.bcv-scraper/bcv.sh\n\nbcv_usd_rate',
-    note: 'Bash y cmd no tienen paquete en un registro público. Esta opción usa el instalador del repositorio.',
+    usage: 'source ~/.local/bin/bcv-scraper.sh\n\nbcv_usd_rate',
+    note: 'No hay paquete público. En Windows usa Git Bash; el script copia los scripts a ~/.local/bin (o a la ruta que pases).',
   },
   {
     id: 'rust',
     lang: 'Rust',
     icon: rustIcon,
-    command: 'cargo add la-tasita-de-hoy',
+    command: 'cargo add la-tasita-de-hoy --path ./lib/rust',
     guide: 'lib/rust/INSTALL.md',
     usage: 'let usd = bcv_scraper::get_usd_rate(None)?;',
+    note: 'No hay crate publicado en crates.io.',
   },
   {
     id: 'go',
     lang: 'Go',
     icon: goIcon,
-    command: 'git clone https://github.com/cris0d3v/la-tasita-de-hoy.git && go mod edit -replace=la-tasita-de-hoy=./la-tasita-de-hoy/lib/go',
+    command: 'go mod edit -replace=la-tasita-de-hoy=../la-tasita-de-hoy/lib/go\ngo mod edit -require=la-tasita-de-hoy@v0.0.0',
     guide: 'lib/go/INSTALL.md',
     usage: 'usd, err := bcv.GetUsdRate("")',
-    note: 'Go todavía no tiene una ruta pública de importación. Esta opción usa el módulo desde el repositorio.',
+    note: 'Ejecútalo dentro de tu módulo Go; la ruta asume que clonaste el repo junto a tu proyecto.',
   },
   {
     id: 'php',
     lang: 'PHP',
     icon: phpIcon,
-    command: 'composer require cris0d3v/la-tasita-de-hoy',
+    command: 'composer config repositories.bcv path ../la-tasita-de-hoy/lib/php\ncomposer require cris0d3v/la-tasita-de-hoy:@dev',
     guide: 'lib/php/INSTALL.md',
     usage: 'use BcvScraper\\Client;\n\necho Client::getUsdRate();',
+    note: 'Ejecútalo en tu aplicación; no hay paquete en Packagist.',
   },
   {
     id: 'laravel',
     lang: 'Laravel',
     icon: laravelIcon,
-    command: 'composer require cris0d3v/la-tasita-de-hoy-laravel',
+    command: 'composer config repositories.bcv path ../la-tasita-de-hoy/lib/php\ncomposer config repositories.bcv-laravel path ../la-tasita-de-hoy/lib/laravel\ncomposer require cris0d3v/la-tasita-de-hoy-laravel:@dev',
     guide: 'lib/laravel/INSTALL.md',
     usage: 'use BcvScraper\\Laravel\\Facades\\BcvScraper;\n\n$tasa = BcvScraper::getUsdRate();',
+    note: 'Ejecútalo en tu aplicación Laravel; no hay paquetes en Packagist.',
   },
 ];
 ---
 
 <section id="instalar">
   <SectionHeading kicker="Paquetes" title="Elige tu lenguaje" />
-  <p class="note">Selecciona una pestaña, copia el comando y listo. Las librerías leen la caché de tu equipo: no piden claves ni abren red por su cuenta.</p>
+  <p class="note">Todavía no hay paquetes publicados en registros públicos. Clona el repositorio y ejecuta los comandos de cada pestaña desde la raíz del clon; las notas indican las excepciones. Las librerías leen la caché de tu equipo: no piden claves ni abren red por su cuenta.</p>
+  <div class="tab-panel">
+    <div class="panel-head">
+      <h3 class="panel-title">Paso 0 · Clonar el repositorio</h3>
+      <button type="button" data-copy={cloneCommand}>Copiar comando</button>
+    </div>
+    <div
+      class="panel-command"
+      role="textbox"
+      aria-readonly="true"
+      aria-label="Comando para clonar el repositorio"
+      tabindex="0"
+      set:html={highlightCode(cloneCommand)}
+    ></div>
+  </div>
   <div class="install-tabs">
     <div class="tab-list" role="tablist" aria-label="Lenguajes disponibles">
       {
