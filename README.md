@@ -119,7 +119,7 @@ Ningún instalador consulta al BCV. Leer nunca abre red; para `refresh()` define
 | C# | `lib/csharp/BcvScraper/` como `ProjectReference` | .NET 8, sin paquetes NuGet | Define `BCV_CORE` si no está junto al repo |
 | Java | `lib/java/src/main/java/dev/bcv/scraper/` | Java 17, sin dependencias | Define `BCV_CORE` si no está junto al repo |
 | Kotlin | `lib/kotlin/src/main/kotlin/dev/bcv/scraper/` | Kotlin + stdlib | Define `BCV_CORE` si no está junto al repo |
-| PowerShell | `lib/powershell/BcvScraper.psm1` | PowerShell 7 | Define `BCV_CORE` si no está junto al repo |
+| PowerShell | `lib/powershell/LaTasitaDeHoy.psm1` | PowerShell 7 | Define `BCV_CORE` si no está junto al repo |
 | Bash / cmd | `lib/bash/bcv-scraper.sh` y, si quieres, `refresh.cmd` | Bash + Python 3 | Define `BCV_CORE` si no está junto al repo |
 | Rust | `lib/rust/` como dependencia `path` | `serde` / `serde_json` (crates.io) | Define `BCV_CORE` si no está junto al repo |
 | Go | `lib/go/` con un `replace` en tu `go.mod` | Go 1.21, sin dependencias externas | Define `BCV_CORE` si no está junto al repo |

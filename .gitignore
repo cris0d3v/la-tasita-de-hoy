@@ -10,6 +10,7 @@ demo-python/
 # Node
 node_modules/
 npkgs/
+psgallery/
 
 # Astro
 web/dist/

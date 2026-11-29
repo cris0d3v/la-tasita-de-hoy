@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-Import-Module (Join-Path $PSScriptRoot '../BcvScraper.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot '../LaTasitaDeHoy.psm1') -Force
 
 $fixture = (Resolve-Path (Join-Path $PSScriptRoot '../../../data/example-snapshot.json')).Path
 
