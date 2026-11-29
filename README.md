@@ -71,6 +71,60 @@ Cada rama parte de la anterior; el diff de cada una contiene solo su propio cód
 | `lib/rust` | Cliente Rust con `serde_json` (no verificado: sin `cargo` local). |
 | `lib/go` | Cliente Go con `encoding/json` (no verificado: sin `go` local). |
 
+## Instalar solo un lenguaje (sin clonar todo el proyecto)
+
+No hay paquetes publicados: cada cliente es una carpeta autocontenida que puedes copiar a tu proyecto. La caché es compartida (`~/.bcv-scraper`), así que instalar varios lenguajes **no multiplica** las consultas al BCV.
+
+| Lenguaje | Qué copiar | Dependencias | Para `refresh()` |
+|---|---|---|---|
+| Python | `core/bcv_core.py` **y** `lib/python/bcv_scraper.py` al mismo nivel | Python 3.10+, stdlib | Incluido en la copia |
+| JS / TS | `lib/js/` completo (`index.js`, `index.d.ts`, `package.json`) | Node 20+, sin dependencias | Define `BCV_CORE` o `BCV_FETCH_COMMAND`; leer no requiere Python |
+| C# | `lib/csharp/BcvScraper/` como `ProjectReference` | .NET 8, sin paquetes NuGet | Define `BCV_CORE` si no está junto al repo |
+| Java | `lib/java/src/main/java/dev/bcv/scraper/` | Java 17, sin dependencias | Define `BCV_CORE` si no está junto al repo |
+| Kotlin | `lib/kotlin/src/main/kotlin/dev/bcv/scraper/` | Kotlin + stdlib | Define `BCV_CORE` si no está junto al repo |
+| PowerShell | `lib/powershell/BcvScraper.psm1` | PowerShell 7 | Define `BCV_CORE` si no está junto al repo |
+| Bash / cmd | `lib/bash/bcv-scraper.sh` y, si quieres, `refresh.cmd` | Bash + Python 3 | Define `BCV_CORE` si no está junto al repo |
+| Rust | `lib/rust/` como dependencia `path` | `serde` / `serde_json` (crates.io) | Define `BCV_CORE` si no está junto al repo |
+| Go | `lib/go/` con un `replace` en tu `go.mod` | Go 1.21, sin dependencias externas | Define `BCV_CORE` si no está junto al repo |
+
+### Ejemplo: solo Python
+
+```text
+mi-app/
+  bcv/
+    __init__.py
+    bcv_core.py      <- copia de core/
+    bcv_scraper.py   <- copia de lib/python/
+```
+
+`bcv/__init__.py`:
+
+```python
+from .bcv_scraper import get_rate, get_snapshot, get_usd_rate, get_value_date, refresh
+```
+
+```python
+from bcv import get_usd_rate
+
+print(get_usd_rate())
+```
+
+El cliente detecta el `bcv_core.py` que esté a su lado; por eso deben copiarse **los dos juntos**.
+
+### Ejemplo: solo JS / TypeScript
+
+Copia `lib/js/` a `mi-app/bcv-js/` y usa:
+
+```js
+import { getUsdRate, getSnapshot } from './bcv-js/index.js';
+```
+
+Para **leer** no necesitas Python. Para **actualizar**, define `BCV_CORE` apuntando a `core/bcv_core.py` (o `BCV_FETCH_COMMAND`), porque el descargador vive fuera de la carpeta del cliente.
+
+### Regla que no cambia al instalar por separado
+
+Los clientes solo leen la caché; ninguno abre HTTP. Si solo quieres consumir datos, basta el cliente y un snapshot accesible (por defecto `~/.bcv-scraper/cache/`, o `BCV_CACHE_FILE`). Si quieres poder actualizar, lleva también el descargador único y configura `BCV_CORE`. Así se mantiene **una sola consulta por día** aunque tengas instalados varios lenguajes.
+
 ## API (uniforme en todos los lenguajes)
 
 - `getSnapshot()` → snapshot del día, o `null` si no hay caché.
