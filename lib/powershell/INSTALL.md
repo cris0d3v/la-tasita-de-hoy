@@ -35,26 +35,30 @@ pwsh -NoProfile -Command "Test-ModuleManifest ./lib/powershell/LaTasitaDeHoy.psd
 pwsh -NoProfile -File ./lib/powershell/tests/LaTasitaDeHoy.Tests.ps1
 ```
 
-## Probar una publicación local
+## Verificación local sin publicar
 
-Se crea un repositorio de archivos para no depender de PowerShell Gallery:
+`Publish-Module` exige que la carpeta que publicas se llame igual que el módulo. Prepara un escenario con ese nombre y comprueba la importación:
 
 ```powershell
-$feed = Join-Path (Get-Location) 'psgallery'
-New-Item -ItemType Directory -Force $feed | Out-Null
-Register-PSRepository -Name LocalTest -SourceLocation $feed -PublishLocation $feed -InstallationPolicy Trusted
-Publish-Module -Path ./lib/powershell -Repository LocalTest
-Install-Module LaTasitaDeHoy -Repository LocalTest -Scope CurrentUser -Force
-Import-Module LaTasitaDeHoy -Force
-Get-BcvUsdRate
+$stage = Join-Path (Get-Location) 'demo-ps/LaTasitaDeHoy'
+New-Item -ItemType Directory -Force $stage | Out-Null
+Copy-Item ./lib/powershell/LaTasitaDeHoy.psm1, ./lib/powershell/LaTasitaDeHoy.psd1 -Destination $stage -Force
+pwsh -NoProfile -Command "Import-Module '$stage/LaTasitaDeHoy.psd1'; Get-BcvUsdRate"
 ```
+
+En este equipo `Publish-Module` contra un repositorio de archivos no se pudo verificar: PowerShellGet 2.2.6 informa `Source parameter was not specified` al usar el proveedor NuGet local. `Test-ModuleManifest` y las pruebas del módulo sí pasan.
 
 ## Publicar en PowerShell Gallery
 
 ```powershell
 Install-Module PowerShellGet -Scope CurrentUser -Force
+$stage = Join-Path (Get-Location) 'demo-ps/LaTasitaDeHoy'
+New-Item -ItemType Directory -Force $stage | Out-Null
+Copy-Item ./lib/powershell/LaTasitaDeHoy.psm1, ./lib/powershell/LaTasitaDeHoy.psd1 -Destination $stage -Force
 $env:PSGALLERY_API_KEY = 'tu-api-key'
-Publish-Module -Path ./lib/powershell -Repository PSGallery -NuGetApiKey $env:PSGALLERY_API_KEY
+Publish-Module -Path $stage -Repository PSGallery -NuGetApiKey $env:PSGALLERY_API_KEY
 ```
+
+La cuenta debe ser propietaria del nombre `LaTasitaDeHoy` en https://www.powershellgallery.com/.
 
 Antes hay que iniciar sesión con la cuenta propietaria del nombre `LaTasitaDeHoy` en https://www.powershellgallery.com/. La licencia declarada en el manifiesto apunta a `LICENSE` (MIT).

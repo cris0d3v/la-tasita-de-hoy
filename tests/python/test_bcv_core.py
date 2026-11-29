@@ -65,6 +65,7 @@ class CacheTests(unittest.TestCase):
             "BCV_CACHE_FILE": str(self.cache),
             "BCV_STATE_FILE": str(self.state),
             "BCV_LOCK_FILE": str(self.lock),
+            "BCV_SCHEDULE_TIMES": "",
         }
         self.old = {key: os.environ.get(key) for key in self.env}
         for key, value in self.env.items():
@@ -78,10 +79,10 @@ class CacheTests(unittest.TestCase):
                 os.environ[key] = value
         self.tmp.cleanup()
 
-    def refresh(self, getter, **kwargs):  # noqa: ANN001, ANN002
+    def refresh(self, getter, moment=NOW, **kwargs):  # noqa: ANN001, ANN002
         return bcv_core.refresh(
             http_get=getter,
-            now=NOW,
+            now=moment,
             cache_file_path=self.cache,
             state_path=self.state,
             lock_path=self.lock,
@@ -126,6 +127,93 @@ class CacheTests(unittest.TestCase):
             self.assertIn("prueba@example.com", bcv_core.user_agent())
         finally:
             del os.environ["BCV_CONTACT"]
+
+    def test_defecto_es_una_sola_consulta_por_dia(self) -> None:
+        self.assertEqual(bcv_core.parse_schedule_times(None), ())
+        self.assertEqual(bcv_core.parse_schedule_times(""), ())
+        first = self.refresh(ok_get)
+
+        def sin_red(url, headers):  # noqa: ANN001
+            self.fail("no debio consultar la red el mismo dia")
+
+        self.assertEqual(self.refresh(sin_red), first)
+        state = json.loads(self.state.read_text())
+        self.assertEqual(state["lastAttemptDay"], "2026-11-29")
+        self.assertNotIn("completedSlots", state)
+
+    def test_parseo_valido_ordena_y_elimina_duplicados(self) -> None:
+        value = '["16:30", "12:00", "16:30"]'
+        self.assertEqual(bcv_core.parse_schedule_times(value), ("12:00", "16:30"))
+
+    def test_parseo_rechaza_json_y_horas_invalidas(self) -> None:
+        values = (
+            "no-es-json",
+            '{"hora":"12:00"}',
+            '["24:00"]',
+            '["12:60"]',
+            '["1:00"]',
+            "[12]",
+            "[null]",
+            '["12:00:00"]',
+        )
+        for value in values:
+            with self.subTest(value=value), self.assertRaises(bcv_core.ScheduleError):
+                bcv_core.parse_schedule_times(value)
+
+    def test_config_invalida_registra_error_sin_consultar(self) -> None:
+        os.environ["BCV_SCHEDULE_TIMES"] = '["25:00"]'
+        with self.assertRaises(bcv_core.ScheduleError):
+            self.refresh(lambda u, h: self.fail("no debio consultar la red"))
+        state = json.loads(self.state.read_text())
+        self.assertIn("BCV_SCHEDULE_TIMES", state["lastError"])
+        self.assertFalse(self.cache.exists())
+
+    def test_ventanas_por_hora_y_sin_repeticion_en_la_misma_ventana(self) -> None:
+        os.environ["BCV_SCHEDULE_TIMES"] = '["12:00", "16:30"]'
+
+        def sin_red(url, headers):  # noqa: ANN001
+            self.fail("no debio consultar fuera de las ventanas")
+
+        antes = datetime(2026, 11, 29, 10, 15, tzinfo=bcv_core.CARACAS)
+        with self.assertRaises(bcv_core.FetchDisabled):
+            self.refresh(sin_red, moment=antes)
+        self.assertFalse(self.cache.exists())
+
+        mediodia = datetime(2026, 11, 29, 12, 30, tzinfo=bcv_core.CARACAS)
+        primero = self.refresh(ok_get, moment=mediodia)
+        self.assertEqual(primero["rates"]["USD"], 928.5454)
+        self.assertEqual(
+            self.refresh(lambda u, h: self.fail("no debio repetir 12:00"), moment=mediodia),
+            primero,
+        )
+
+        tarde = datetime(2026, 11, 29, 17, 0, tzinfo=bcv_core.CARACAS)
+        segundo = self.refresh(ok_get, moment=tarde)
+        self.assertEqual(segundo["rates"], primero["rates"])
+        self.assertEqual(segundo["fetchedAt"], tarde.isoformat())
+        state = json.loads(self.state.read_text())
+        self.assertEqual(state["scheduleTimes"], ["12:00", "16:30"])
+        self.assertEqual(state["completedSlots"], ["12:00", "16:30"])
+        self.assertEqual(state["lastAttemptSlot"], "16:30")
+        self.assertEqual(
+            self.refresh(lambda u, h: self.fail("no debio repetir 16:30"), moment=tarde),
+            segundo,
+        )
+
+    def test_ventanas_se_reinician_al_cambiar_de_dia(self) -> None:
+        os.environ["BCV_SCHEDULE_TIMES"] = '["12:00"]'
+        self.refresh(ok_get, moment=datetime(2026, 11, 29, 12, 30, tzinfo=bcv_core.CARACAS))
+        calls: list[str] = []
+
+        def contar(url, headers):  # noqa: ANN001
+            calls.append(url)
+            return ok_get(url, headers)
+
+        self.refresh(contar, moment=datetime(2026, 11, 30, 12, 30, tzinfo=bcv_core.CARACAS))
+        self.assertEqual(len(calls), 1)
+        state = json.loads(self.state.read_text())
+        self.assertEqual(state["scheduleDay"], "2026-11-30")
+        self.assertEqual(state["completedSlots"], ["12:00"])
 
 
 class ClientTests(unittest.TestCase):

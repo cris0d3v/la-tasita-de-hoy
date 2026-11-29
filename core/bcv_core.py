@@ -1,6 +1,6 @@
-"""Descarga unico del tipo de cambio del BCV: como maximo un GET por dia."""
+"""Descarga unico del tipo de cambio del BCV: un GET por dia, o por ventana configurada."""
 
-# ! Regla critica: un solo GET por dia (America/Caracas). Sin --force ni reintentos.
+# ! Regla critica: una consulta por dia (America/Caracas) salvo ventanas explicitas. Sin --force ni reintentos.
 
 from __future__ import annotations
 
@@ -38,6 +38,10 @@ HttpGet = Callable[[str, dict[str, str]], tuple[int, dict[str, str], bytes]]
 
 
 class BcvError(Exception):
+    pass
+
+
+class ScheduleError(BcvError):
     pass
 
 
@@ -95,6 +99,45 @@ def user_agent() -> str:
     contact = os.environ.get("BCV_CONTACT", "").strip()
     suffix = f"; contacto: {contact}" if contact else ""
     return f"la-tasita-de-hoy/{SCHEMA_VERSION}.0 (+{REPOSITORY_URL}{suffix})"
+
+
+_TIME_RE = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
+
+
+def parse_schedule_times(value: str | None) -> tuple[str, ...]:
+    """Devuelve ventanas HH:MM ordenadas; vacio conserva la regla de una consulta diaria."""
+    if value is None or not value.strip():
+        return ()
+    try:
+        raw = json.loads(value)
+    except json.JSONDecodeError as exc:
+        raise ScheduleError(
+            f"BCV_SCHEDULE_TIMES no es JSON valido: {exc.msg} (posicion {exc.pos})"
+        ) from exc
+    if not isinstance(raw, list):
+        raise ScheduleError("BCV_SCHEDULE_TIMES debe ser un array JSON de horas HH:MM")
+    if not raw:
+        return ()
+    slots: set[str] = set()
+    for item in raw:
+        if not isinstance(item, str) or not _TIME_RE.fullmatch(item):
+            raise ScheduleError(
+                f"BCV_SCHEDULE_TIMES contiene una hora invalida: {item!r}; usa HH:MM (00:00-23:59)"
+            )
+        slots.add(item)
+    return tuple(sorted(slots))
+
+
+def active_slot(moment: datetime, slots: tuple[str, ...]) -> str | None:
+    """Ventana activa en America/Caracas: ultima hora configurada menor o igual a moment."""
+    current = moment.strftime("%H:%M")
+    return next((slot for slot in reversed(slots) if current >= slot), None)
+
+
+def _record_error(state_path: Path, state: dict[str, Any], moment: datetime, message: str) -> None:
+    state["lastError"] = message
+    state["lastErrorAt"] = moment.isoformat()
+    _write(state_path, state)
 
 
 def _write(path: Path, value: Any) -> None:
@@ -339,7 +382,34 @@ def refresh(
 
     with _lock(lock_path):
         state = _read_state(state_path)
-        if state.get("lastAttemptDay") == day:
+        try:
+            slots = parse_schedule_times(os.environ.get("BCV_SCHEDULE_TIMES"))
+        except ScheduleError as exc:
+            _record_error(state_path, state, moment, str(exc))
+            raise
+
+        slot = active_slot(moment, slots) if slots else None
+        if slots and slot is None:
+            message = (
+                "fuera de las ventanas de BCV_SCHEDULE_TIMES "
+                f"({', '.join(slots)}); sin consulta"
+            )
+            _record_error(state_path, state, moment, message)
+            raise FetchDisabled(message)
+
+        if slots:
+            if state.get("scheduleDay") != day:
+                state["scheduleDay"] = day
+                state["completedSlots"] = []
+            state["scheduleTimes"] = list(slots)
+            if slot in state.get("completedSlots", []):
+                cached = read_snapshot(target)
+                if cached is not None:
+                    return cached
+                raise FetchDisabled(
+                    f"ya se consulto la ventana {slot} el {day}; sin reintentos"
+                )
+        elif state.get("lastAttemptDay") == day:
             cached = read_snapshot(target)
             if cached is not None:
                 return cached
@@ -380,6 +450,12 @@ def refresh(
             state["lastAttemptDay"] = day
             state["lastRequestAt"] = time.time()
             state["lastError"] = error
+            if slots:
+                completed = state.setdefault("completedSlots", [])
+                if slot not in completed:
+                    completed.append(slot)
+                state["scheduleDay"] = day
+                state["lastAttemptSlot"] = slot
             _write(state_path, state)
         return snapshot
 

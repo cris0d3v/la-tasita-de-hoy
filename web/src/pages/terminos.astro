@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <header class="page-head">
     <span class="eyebrow">Términos</span>
     <h1>Términos y servicio</h1>
-    <p class="tagline">Reglas simples: herramientas locales, una consulta diaria y datos del BCV sin presentarlos como propios.</p>
+    <p class="tagline">Reglas simples: herramientas locales, una consulta diaria por defecto y datos del BCV sin presentarlos como propios.</p>
   </header>
 
   <div class="prose">
@@ -28,7 +28,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p>El snapshot es información de referencia, no una promesa de precio ni asesoramiento financiero.</p>
 
     <h2>Consultas al sitio del BCV</h2>
-    <p>El descargador hace <strong>un GET por día</strong>, sin reintentos el mismo día y sin opción <code>--force</code>. Respeta <code>Crawl-delay: 10</code> y envía un User-Agent identificable. No modifiques esa regla para consultar más veces: si necesitas otra fuente, usa la del propio BCV con su permiso.</p>
+    <p>Por defecto el descargador hace <strong>un GET por día</strong> en <code>America/Caracas</code>, sin reintentos el mismo día y sin opción <code>--force</code>. Respeta <code>Crawl-delay: 10</code>, timeout de 15 s, límite de 2 MB, TLS verificado y envía un User-Agent identificable.</p>
+
+    <h2>Ventanas horarias opcionales</h2>
+    <p>Si configuras <code>BCV_SCHEDULE_TIMES</code> con un array JSON de horas <code>HH:MM</code>, cada hora abre una ventana diaria: empieza a esa hora y termina cuando empieza la siguiente. Cada ventana se consulta como máximo una vez al día; antes de la primera hora no hay consulta. Un valor inválido se registra como error en <code>state.json</code> y detiene la ejecución sin hacer peticiones.</p>
+    <p><strong>Configurar varios horarios es responsabilidad exclusiva tuya.</strong> Aumenta la frecuencia de acceso al portal del BCV y puede ocasionar bloqueos, limitaciones o suspensión del acceso. Este proyecto no responde por esas consecuencias ni por el uso que hagas de las tasas. Verifica las condiciones del sitio del BCV antes de activar ventanas adicionales.</p>
 
     <h2>Tu responsabilidad al acceder al BCV</h2>
     <p>El descargador se ejecuta desde tu equipo y abre la portada del BCV por ti. Tú decides usarlo y debes respetar las condiciones del sitio de destino y dejar de usarlo si el BCV cambia sus reglas. Este proyecto no actúa en tu nombre ante terceros ni obtiene permisos especiales.</p>
