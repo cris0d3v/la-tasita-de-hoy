@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+
+# .NET
+bin/
+obj/
+
+# Java
+target/
+*.class
+
+# Cache local (la real vive en ~/.bcv-scraper, nunca en el repo)
+cache/
+.bcv-scraper/
+
+# SO
+.DS_Store
+Thumbs.db
