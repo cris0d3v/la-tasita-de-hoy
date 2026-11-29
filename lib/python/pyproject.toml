@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bcv-scraper-client"
+version = "1.0.0"
+description = "Cliente de solo lectura del snapshot del BCV"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+py-modules = ["bcv_scraper"]

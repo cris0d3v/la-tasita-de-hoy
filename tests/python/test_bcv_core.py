@@ -165,6 +165,35 @@ class ClientTests(unittest.TestCase):
             )
         self.assertEqual(result.stdout.strip(), "928.5454", result.stderr)
 
+    def test_instalacion_con_pip_en_venv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            venv = Path(tmp) / "venv"
+            subprocess.run(
+                [sys.executable, "-m", "venv", str(venv)],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+            install = subprocess.run(
+                [str(python), "-m", "pip", "install", "--no-deps", str(ROOT / "lib" / "python")],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(install.returncode, 0, install.stderr)
+            script = "from bcv_scraper import get_usd_rate; print(get_usd_rate(%r))" % str(
+                ROOT / "data" / "example-snapshot.json"
+            )
+            result = subprocess.run(
+                [str(python), "-c", script],
+                cwd=tmp,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertEqual(result.stdout.strip(), "928.5454", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
