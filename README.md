@@ -73,6 +73,7 @@ Cada rama parte de la anterior; el diff de cada una contiene solo su propio cód
 | `feat/better-comments` | Anotaciones Better Comments y colores en VS Code. |
 | `feat/installers` | Comandos nativos de instalación por lenguaje. |
 | `feat/webpage` | Página informativa hecha con Astro (`web/`). |
+| `lib/php` | Cliente PHP 8.1 (sin dependencias, instalación por repositorio `path`). |
 
 ## Página web
 
@@ -105,6 +106,7 @@ Ejecuta **uno** desde la raíz del repo; cada lenguaje usa su gestor habitual:
 | Bash / cmd | `bash lib/bash/install.sh` | [`lib/bash/INSTALL.md`](lib/bash/INSTALL.md) |
 | Rust | `cargo add bcv-scraper --path ./lib/rust` | [`lib/rust/INSTALL.md`](lib/rust/INSTALL.md) |
 | Go | `go mod edit -replace=bcv-scraper=./lib/go && go mod edit -require=bcv-scraper@v0.0.0` | [`lib/go/INSTALL.md`](lib/go/INSTALL.md) |
+| PHP | `composer require cris0d3v/bcv-scraper-php:@dev` (tras configurar el repositorio `path`) | [`lib/php/INSTALL.md`](lib/php/INSTALL.md) |
 
 Ningún instalador consulta al BCV. Leer nunca abre red; para `refresh()` define `BCV_CORE` si el descargador no está junto al proyecto.
 
@@ -119,6 +121,7 @@ Ningún instalador consulta al BCV. Leer nunca abre red; para `refresh()` define
 | Bash / cmd | `lib/bash/bcv-scraper.sh` y, si quieres, `refresh.cmd` | Bash + Python 3 | Define `BCV_CORE` si no está junto al repo |
 | Rust | `lib/rust/` como dependencia `path` | `serde` / `serde_json` (crates.io) | Define `BCV_CORE` si no está junto al repo |
 | Go | `lib/go/` con un `replace` en tu `go.mod` | Go 1.21, sin dependencias externas | Define `BCV_CORE` si no está junto al repo |
+| PHP | `lib/php/` con autoload PSR-4 `BcvScraper\` | PHP 8.1+, sin dependencias | Define `BCV_CORE` si no está junto al repo |
 
 ### Ejemplo: solo Python
 

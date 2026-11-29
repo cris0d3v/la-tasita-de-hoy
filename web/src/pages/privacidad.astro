@@ -19,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p>Puedes cambiar la ruta con <code>BCV_CACHE_DIR</code> o <code>BCV_CACHE_FILE</code>, y borrar la carpeta cuando quieras. El proyecto no necesita esos datos para funcionar de nuevo: volverá a consultar al día siguiente.</p>
 
     <h2>Qué conexiones hace</h2>
-    <p>Solo el descargador abre red: <strong>un GET por día</strong> a <code>https://www.bcv.org.ve/</code>. Las librerías de los nueve lenguajes leen la caché; ninguna hace HTTP por su cuenta.</p>
+    <p>Solo el descargador abre red: <strong>un GET por día</strong> a <code>https://www.bcv.org.ve/</code>. Las librerías de los diez lenguajes leen la caché; ninguna hace HTTP por su cuenta.</p>
     <p>La petición usa un User-Agent identificable: <code>BCV-SCRAPER/1.0 (+https://github.com/cris0d3v/BCV-SCRAPER)</code>. Si configuras <code>BCV_CONTACT</code>, ese texto se añade al User-Agent. Pon ahí solo un medio por el que quieras que te contacten.</p>
 
     <h2>Esta página</h2>
