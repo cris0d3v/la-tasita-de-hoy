@@ -62,6 +62,7 @@ Cada rama parte de la anterior; el diff de cada una contiene solo su propio cód
 | `setup/contrato-datos` | Este README, esquema, fixture HTML y `.gitignore`. |
 | `core/python` | Descargador único + librería Python + tests. |
 | `lib/js` | Cliente Node 20+ (ESM, sin dependencias). |
+| `lib/typescript` | Declaraciones `.d.ts` y comprobación estricta de tipos. |
 | `lib/csharp` | Cliente .NET 8 (`System.Text.Json`, sin paquetes). |
 | `lib/java` | Cliente Java 17 (sin dependencias externas). |
 | `lib/powershell` | Módulo PowerShell 7 (`ConvertFrom-Json`). |
