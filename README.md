@@ -194,3 +194,8 @@ Cada rama incluye sus pruebas. La fixture mínima local `tests/fixtures/bcv_home
 ## Documentación técnica
 
 Arquitectura, contrato de datos y el código que sigue cada API en [`docs/`](docs/README.md).
+
+## Contribuir y seguridad
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): cómo preparar el entorno, probar los cambios y abrir un pull request.
+- [SECURITY.md](SECURITY.md): alcance, canal privado para reportar vulnerabilidades y reglas que todo cambio debe preservar.
