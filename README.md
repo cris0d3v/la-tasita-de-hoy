@@ -65,6 +65,7 @@ Cada rama parte de la anterior; el diff de cada una contiene solo su propio cód
 | `lib/typescript` | Declaraciones `.d.ts` y comprobación estricta de tipos. |
 | `lib/csharp` | Cliente .NET 8 (`System.Text.Json`, sin paquetes). |
 | `lib/java` | Cliente Java 17 (sin dependencias externas). |
+| `lib/kotlin` | Cliente Kotlin (sin dependencias externas). |
 | `lib/powershell` | Módulo PowerShell 7 (`ConvertFrom-Json`). |
 | `lib/bash-cmd` | Funciones Bash + `refresh.cmd` para Windows. |
 
