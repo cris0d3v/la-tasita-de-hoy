@@ -1,4 +1,4 @@
-# BCV-SCRAPER
+# la-tasita-de-hoy
 
 Librería para leer el **Tipo de Cambio de Referencia** publicado por el Banco Central de Venezuela (USD, EUR, CNY, TRY, RUB + `Fecha Valor`).
 
@@ -12,7 +12,7 @@ No existe opción `--force`: ni siquiera un fallo provoca un segundo intento el 
 
 - `robots.txt` del BCV permite la raíz y pide `Crawl-delay: 10`. Solo se solicita `https://www.bcv.org.ve/`.
 - `User-Agent` honesto y verificable, nunca suplantación de navegador ni de persona:
-  `BCV-SCRAPER/1.0 (+https://github.com/cris0d3v/BCV-SCRAPER; contacto: <BCV_CONTACT>)`
+  `la-tasita-de-hoy/1.0 (+https://github.com/cris0d3v/BCV-SCRAPER; contacto: <BCV_CONTACT>)`
 - Sin cookies, sin login, sin rotación de IP, sin evasión anti-bot, sin ejecución de JavaScript.
 - Timeout de 15 s, límite de 2 MB, HTTPS con verificación de certificado.
 - Ante `403`, `429` o `5xx`: se detiene, conserva la caché anterior y reporta el error. Sin reintentos agresivos.
@@ -105,10 +105,10 @@ Ejecuta **uno** desde la raíz del repo; cada lenguaje usa su gestor habitual:
 | Kotlin | `mvn -f lib/kotlin/pom.xml install` | [`lib/kotlin/INSTALL.md`](lib/kotlin/INSTALL.md) |
 | PowerShell | `pwsh -NoProfile -File lib/powershell/install.ps1` | [`lib/powershell/INSTALL.md`](lib/powershell/INSTALL.md) |
 | Bash / cmd | `bash lib/bash/install.sh` | [`lib/bash/INSTALL.md`](lib/bash/INSTALL.md) |
-| Rust | `cargo add bcv-scraper --path ./lib/rust` | [`lib/rust/INSTALL.md`](lib/rust/INSTALL.md) |
-| Go | `go mod edit -replace=bcv-scraper=./lib/go && go mod edit -require=bcv-scraper@v0.0.0` | [`lib/go/INSTALL.md`](lib/go/INSTALL.md) |
-| PHP | `composer require cris0d3v/bcv-scraper-php:@dev` (tras configurar el repositorio `path`) | [`lib/php/INSTALL.md`](lib/php/INSTALL.md) |
-| Laravel | `composer require cris0d3v/bcv-scraper-laravel:@dev` (con los repositorios `path` de PHP y Laravel) | [`lib/laravel/INSTALL.md`](lib/laravel/INSTALL.md) |
+| Rust | `cargo add la-tasita-de-hoy --path ./lib/rust` | [`lib/rust/INSTALL.md`](lib/rust/INSTALL.md) |
+| Go | `go mod edit -replace=la-tasita-de-hoy=./lib/go && go mod edit -require=la-tasita-de-hoy@v0.0.0` | [`lib/go/INSTALL.md`](lib/go/INSTALL.md) |
+| PHP | `composer require cris0d3v/la-tasita-de-hoy:@dev` (tras configurar el repositorio `path`) | [`lib/php/INSTALL.md`](lib/php/INSTALL.md) |
+| Laravel | `composer require cris0d3v/la-tasita-de-hoy-laravel:@dev` (con los repositorios `path` de PHP y Laravel) | [`lib/laravel/INSTALL.md`](lib/laravel/INSTALL.md) |
 
 Ningún instalador consulta al BCV. Leer nunca abre red; para `refresh()` define `BCV_CORE` si el descargador no está junto al proyecto.
 

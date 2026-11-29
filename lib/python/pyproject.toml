@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "bcv-scraper-client"
+name = "la-tasita-de-hoy"
 version = "0.1.0"
 description = "Cliente de solo lectura del snapshot del BCV"
 readme = "README.md"

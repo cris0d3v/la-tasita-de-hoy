@@ -44,10 +44,10 @@ const installers = [
   { lang: 'Kotlin', command: 'mvn -f lib/kotlin/pom.xml install', guide: 'lib/kotlin/INSTALL.md' },
   { lang: 'PowerShell', command: 'pwsh -NoProfile -File lib/powershell/install.ps1', guide: 'lib/powershell/INSTALL.md' },
   { lang: 'Bash / cmd', command: 'bash lib/bash/install.sh', guide: 'lib/bash/INSTALL.md' },
-  { lang: 'Rust', command: 'cargo add bcv-scraper --path ./lib/rust', guide: 'lib/rust/INSTALL.md' },
-  { lang: 'Go', command: 'go mod edit -replace=bcv-scraper=./lib/go', guide: 'lib/go/INSTALL.md' },
-  { lang: 'PHP', command: 'composer config repositories.bcv path ../BCV-SCRAPER/lib/php && composer require cris0d3v/bcv-scraper-php:@dev', guide: 'lib/php/INSTALL.md' },
-  { lang: 'Laravel', command: 'composer config repositories.bcv-php path ../BCV-SCRAPER/lib/php && composer config repositories.bcv-laravel path ../BCV-SCRAPER/lib/laravel && composer require cris0d3v/bcv-scraper-laravel:@dev', guide: 'lib/laravel/INSTALL.md' },
+  { lang: 'Rust', command: 'cargo add la-tasita-de-hoy --path ./lib/rust', guide: 'lib/rust/INSTALL.md' },
+  { lang: 'Go', command: 'go mod edit -replace=la-tasita-de-hoy=./lib/go', guide: 'lib/go/INSTALL.md' },
+  { lang: 'PHP', command: 'composer config repositories.bcv path ../BCV-SCRAPER/lib/php && composer require cris0d3v/la-tasita-de-hoy:@dev', guide: 'lib/php/INSTALL.md' },
+  { lang: 'Laravel', command: 'composer config repositories.bcv-php path ../BCV-SCRAPER/lib/php && composer config repositories.bcv-laravel path ../BCV-SCRAPER/lib/laravel && composer require cris0d3v/la-tasita-de-hoy-laravel:@dev', guide: 'lib/laravel/INSTALL.md' },
 ];
 
 const api = [
@@ -65,11 +65,11 @@ const steps = [
 ];
 ---
 
-<BaseLayout title="BCV-SCRAPER · tipo de cambio del BCV en 11 lenguajes">
+<BaseLayout title="la-tasita-de-hoy · tipo de cambio del BCV en 11 lenguajes">
   <header class="hero" id="inicio">
     <div>
       <span class="eyebrow">Tipo de cambio de referencia · Venezuela</span>
-      <h1 class="brand">BCV-<span>SCRAPER</span></h1>
+      <h1 class="brand">la-tasita<span>-de-hoy</span></h1>
       <p class="tagline">Un descargador, una consulta al día y clientes de solo lectura en once lenguajes. Todos leen la misma caché; ninguno suplanta a un navegador.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#instalar">Instalar librería</a>

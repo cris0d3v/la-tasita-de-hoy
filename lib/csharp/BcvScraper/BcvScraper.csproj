@@ -7,7 +7,7 @@
     <AssemblyName>BcvScraper</AssemblyName>
 
     <IsPackable>true</IsPackable>
-    <PackageId>BcvScraper</PackageId>
+    <PackageId>la-tasita-de-hoy</PackageId>
     <Version>0.1.0</Version>
     <Authors>Cristian Martínez</Authors>
     <Description>Lector local y de solo lectura del tipo de cambio de referencia del BCV. Sin HTTP en el cliente.</Description>

@@ -1,4 +1,4 @@
-# bcv-scraper-client
+# la-tasita-de-hoy (Python)
 
 Cliente Python de solo lectura para el **Tipo de Cambio de Referencia** del BCV (USD, EUR, CNY, TRY, RUB y fecha valor).
 

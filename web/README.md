@@ -1,4 +1,4 @@
-# Web de BCV-SCRAPER
+# Web de la-tasita-de-hoy
 
 Página pequeña hecha con Astro. Muestra el snapshot de `data/example-snapshot.json` o, si existe, el de `~/.bcv-scraper/cache/` (también respeta `BCV_CACHE_FILE` y `BCV_CACHE_DIR`). **No hace peticiones al BCV.**
 

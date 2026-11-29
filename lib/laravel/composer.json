@@ -1,5 +1,5 @@
 {
-  "name": "cris0d3v/bcv-scraper-laravel",
+  "name": "cris0d3v/la-tasita-de-hoy-laravel",
   "description": "Extension Laravel para leer el tipo de cambio de referencia del BCV",
   "type": "library",
   "version": "0.1.0",
@@ -8,7 +8,7 @@
     "php": ">=8.1",
     "illuminate/console": "^10.0 || ^11.0 || ^12.0",
     "illuminate/support": "^10.0 || ^11.0 || ^12.0",
-    "cris0d3v/bcv-scraper-php": "^0.1"
+    "cris0d3v/la-tasita-de-hoy": "^0.1"
   },
   "autoload": {
     "psr-4": {

@@ -16,7 +16,7 @@ En el `composer.json` de tu aplicación añade ambos repositorios de ruta:
 Luego instala:
 
 ```bash
-composer require cris0d3v/bcv-scraper-laravel:@dev
+composer require cris0d3v/la-tasita-de-hoy-laravel:@dev
 ```
 
 Laravel registra automáticamente el `ServiceProvider` y el alias `BcvScraper`. Si tu aplicación desactiva el auto-discovery, añade manualmente:
@@ -65,5 +65,5 @@ php lib/laravel/tests/run.php
 Para desinstalar:
 
 ```bash
-composer remove cris0d3v/bcv-scraper-laravel
+composer remove cris0d3v/la-tasita-de-hoy-laravel
 ```

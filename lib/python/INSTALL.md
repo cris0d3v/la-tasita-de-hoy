@@ -1,6 +1,6 @@
 # Instalar y empaquetar el cliente Python
 
-El paquete `bcv-scraper-client` es independiente: incluye solo `bcv_scraper.py` y su `README.md`.
+El paquete `la-tasita-de-hoy` es independiente: incluye solo `bcv_scraper.py` y su `README.md`.
 
 ## Desde el proyecto local
 
@@ -16,13 +16,13 @@ Desde la raíz del repo:
 python -m pip wheel ./lib/python --no-deps -w ./wheels
 ```
 
-Debe aparecer `./wheels/bcv_scraper_client-0.1.0-py3-none-any.whl`.
+Debe aparecer `./wheels/la_tasita_de_hoy-0.1.0-py3-none-any.whl`.
 
 ## Probar la instalación local en otro entorno
 
 ```bash
 python -m venv demo-python
-./demo-python/Scripts/python -m pip install ./wheels/bcv_scraper_client-0.1.0-py3-none-any.whl
+./demo-python/Scripts/python -m pip install ./wheels/la_tasita_de_hoy-0.1.0-py3-none-any.whl
 ./demo-python/Scripts/python -c "from bcv_scraper import get_usd_rate; print(get_usd_rate())"
 ```
 

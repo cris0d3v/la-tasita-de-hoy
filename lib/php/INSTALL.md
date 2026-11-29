@@ -15,7 +15,7 @@ En el `composer.json` de tu aplicación añade el repositorio de ruta:
 Luego instala:
 
 ```bash
-composer require cris0d3v/bcv-scraper-php:@dev
+composer require cris0d3v/la-tasita-de-hoy:@dev
 ```
 
 Uso:
@@ -47,5 +47,5 @@ php lib/php/tests/run.php
 Para desinstalar:
 
 ```bash
-composer remove cris0d3v/bcv-scraper-php
+composer remove cris0d3v/la-tasita-de-hoy
 ```

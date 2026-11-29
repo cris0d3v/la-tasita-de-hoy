@@ -11,7 +11,7 @@ Luego, en el `pom.xml` de tu aplicación:
 ```xml
 <dependency>
   <groupId>dev.bcv.scraper</groupId>
-  <artifactId>bcv-scraper-kotlin</artifactId>
+  <artifactId>la-tasita-de-hoy-kotlin</artifactId>
   <version>1.0.0</version>
 </dependency>
 ```

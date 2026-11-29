@@ -1,5 +1,5 @@
 {
-  "name": "bcv-scraper",
+  "name": "la-tasita-de-hoy",
   "version": "1.0.0",
   "description": "Cliente de solo lectura del tipo de cambio del BCV",
   "type": "module",

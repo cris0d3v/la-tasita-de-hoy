@@ -4,14 +4,14 @@ No hay módulo publicado: se apunta al repo local con `replace`.
 
 ```bash
 cd mi-app
-go mod edit -replace=bcv-scraper=../BCV-SCRAPER/lib/go
-go mod edit -require=bcv-scraper@v0.0.0
+go mod edit -replace=la-tasita-de-hoy=../BCV-SCRAPER/lib/go
+go mod edit -require=la-tasita-de-hoy@v0.0.0
 ```
 
 Sin dependencias externas (solo `encoding/json`). Verificación: `go test ./...` dentro de `lib/go`.
 
 ```go
-import bcv "bcv-scraper"
+import bcv "la-tasita-de-hoy"
 
 usd, err := bcv.GetUsdRate("")
 _, err = bcv.Refresh("")

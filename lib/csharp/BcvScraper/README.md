@@ -1,4 +1,4 @@
-# BcvScraper
+# la-tasita-de-hoy (C#)
 
 Librería .NET 8 de solo lectura para el **Tipo de Cambio de Referencia** del BCV (USD, EUR, CNY, TRY, RUB y fecha valor).
 

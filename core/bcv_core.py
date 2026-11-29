@@ -94,7 +94,7 @@ def latest_cache_file() -> Path | None:
 def user_agent() -> str:
     contact = os.environ.get("BCV_CONTACT", "").strip()
     suffix = f"; contacto: {contact}" if contact else ""
-    return f"BCV-SCRAPER/{SCHEMA_VERSION}.0 (+{REPOSITORY_URL}{suffix})"
+    return f"la-tasita-de-hoy/{SCHEMA_VERSION}.0 (+{REPOSITORY_URL}{suffix})"
 
 
 def _write(path: Path, value: Any) -> None:

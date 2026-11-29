@@ -120,7 +120,7 @@ class CacheTests(unittest.TestCase):
             self.refresh(lambda u, h: self.fail("no debio consultar la red"))
 
     def test_user_agent_es_identificable_y_configurable(self) -> None:
-        self.assertIn("BCV-SCRAPER/1.0", bcv_core.user_agent())
+        self.assertIn("la-tasita-de-hoy/1.0", bcv_core.user_agent())
         os.environ["BCV_CONTACT"] = "prueba@example.com"
         try:
             self.assertIn("prueba@example.com", bcv_core.user_agent())
