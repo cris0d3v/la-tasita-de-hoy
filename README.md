@@ -72,6 +72,19 @@ Cada rama parte de la anterior; el diff de cada una contiene solo su propio cód
 | `lib/go` | Cliente Go con `encoding/json` (no verificado: sin `go` local). |
 | `feat/better-comments` | Anotaciones Better Comments y colores en VS Code. |
 | `feat/installers` | Comandos nativos de instalación por lenguaje. |
+| `feat/webpage` | Página informativa hecha con Astro (`web/`). |
+
+## Página web
+
+Una página estática hecha con Astro que muestra el snapshot (de la caché local o del ejemplo), los comandos de instalación y la API. **No consulta al BCV**.
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+`npm run build` genera `web/dist/`. Ver [`web/README.md`](web/README.md).
 
 ## Instalar solo un lenguaje (sin clonar todo el proyecto)
 

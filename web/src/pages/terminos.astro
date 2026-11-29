@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Términos y servicio · BCV-SCRAPER" description="Reglas de uso de BCV-SCRAPER y límites de las tasas publicadas.">
+  <header class="page-head">
+    <span class="eyebrow">Términos</span>
+    <h1>Términos y servicio</h1>
+    <p class="tagline">Reglas simples: herramientas locales, una consulta diaria y datos del BCV sin presentarlos como propios.</p>
+  </header>
+
+  <div class="prose">
+    <h2>Qué obtienes</h2>
+    <p>Un descargador y librerías de solo lectura para consultar el tipo de cambio de referencia publicado por el BCV. Todo se ejecuta en tu equipo; este proyecto no ofrece una API pública ni un servicio hospedado.</p>
+
+    <h2>No estamos afiliados al BCV</h2>
+    <p>BCV-SCRAPER <strong>no es un proyecto oficial</strong> del Banco Central de Venezuela. No tenemos vínculo, patrocinio ni autorización de esa institución. Las siglas «BCV» pertenecen a su respectivo titular; aquí se usan solo para indicar la fuente pública de los datos.</p>
+
+    <h2>Uso permitido</h2>
+    <ul>
+      <li>Puedes usar los datos y el código para fines personales, de estudio o de trabajo.</li>
+      <li>Si publicas las tasas, indica que la fuente es el Banco Central de Venezuela y muestra la fecha valor.</li>
+      <li>No presentes estas cifras como un dato oficial emitido por este proyecto ni como una cotización en tiempo real.</li>
+    </ul>
+
+    <h2>Límites de los datos</h2>
+    <p>Solo se extrae el bloque “Tipo de Cambio de Referencia” (USD, EUR, CNY, TRY y RUB) y su fecha valor. Se ignora el bloque obsoleto de 2019. El BCV puede cambiar su portada o publicar tarde; si eso pasa, la caché del día anterior sigue disponible y conviene verificar en la fuente antes de tomar decisiones.</p>
+    <p>El snapshot es información de referencia, no una promesa de precio ni asesoramiento financiero.</p>
+
+    <h2>Consultas al sitio del BCV</h2>
+    <p>El descargador hace <strong>un GET por día</strong>, sin reintentos el mismo día y sin opción <code>--force</code>. Respeta <code>Crawl-delay: 10</code> y envía un User-Agent identificable. No modifiques esa regla para consultar más veces: si necesitas otra fuente, usa la del propio BCV con su permiso.</p>
+
+    <h2>Tu responsabilidad al acceder al BCV</h2>
+    <p>El descargador se ejecuta desde tu equipo y abre la portada del BCV por ti. Tú decides usarlo y debes respetar las condiciones del sitio de destino y dejar de usarlo si el BCV cambia sus reglas. Este proyecto no actúa en tu nombre ante terceros ni obtiene permisos especiales.</p>
+
+    <h2>Archivos y responsabilidad</h2>
+    <p>La caché y el estado viven en <code>~/.bcv-scraper/</code>. Puedes moverla o borrarla; consulta la <a href="/privacidad">política de privacidad</a>.</p>
+    <p>El código se entrega tal cual, sin garantías. No respondemos por pérdidas económicas, diferencias cambiarias, errores contables ni daños indirectos derivados de tasas desactualizadas o fallos de lectura. Verifica siempre en la fuente antes de usar una tasa en algo crítico.</p>
+
+    <h2>Licencia del código</h2>
+    <p>El código se publica bajo licencia <a href="https://github.com/cris0d3v/BCV-SCRAPER/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Puedes usarlo, modificarlo y redistribuirlo conservando el aviso de copyright y la licencia. El software se entrega sin garantía, según indica esa licencia.</p>
+
+    <h2>Cambios</h2>
+    <p>Si el BCV cambia el formato de su página, el parser puede dejar de funcionar. Reporta el caso en el <a href="https://github.com/cris0d3v/BCV-SCRAPER/issues" target="_blank" rel="noopener">repositorio</a> con la fecha y el mensaje de error; así se corrige sin aumentar las consultas.</p>
+  </div>
+</BaseLayout>
