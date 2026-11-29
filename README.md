@@ -70,14 +70,34 @@ Cada rama parte de la anterior; el diff de cada una contiene solo su propio cód
 | `lib/bash-cmd` | Funciones Bash + `refresh.cmd` para Windows. |
 | `lib/rust` | Cliente Rust con `serde_json` (no verificado: sin `cargo` local). |
 | `lib/go` | Cliente Go con `encoding/json` (no verificado: sin `go` local). |
+| `feat/better-comments` | Anotaciones Better Comments y colores en VS Code. |
+| `feat/installers` | Comandos nativos de instalación por lenguaje. |
 
 ## Instalar solo un lenguaje (sin clonar todo el proyecto)
 
-No hay paquetes publicados: cada cliente es una carpeta autocontenida que puedes copiar a tu proyecto. La caché es compartida (`~/.bcv-scraper`), así que instalar varios lenguajes **no multiplica** las consultas al BCV.
+No hay paquetes publicados en PyPI, npm, NuGet, Maven Central ni crates.io: cada cliente se instala **desde la ruta local del repo**. La caché es compartida (`~/.bcv-scraper`), así que instalar varios lenguajes **no multiplica** las consultas al BCV.
+
+### Comando nativo por lenguaje
+
+Ejecuta **uno** desde la raíz del repo; cada lenguaje usa su gestor habitual:
+
+| Lenguaje | Comando | Guía |
+|---|---|---|
+| Python | `python -m pip install ./lib/python` | [`lib/python/INSTALL.md`](lib/python/INSTALL.md) |
+| JS / TS | `npm install ./lib/js` | [`lib/js/INSTALL.md`](lib/js/INSTALL.md) |
+| C# | `dotnet add MiApp.csproj reference lib/csharp/BcvScraper/BcvScraper.csproj` | [`lib/csharp/INSTALL.md`](lib/csharp/INSTALL.md) |
+| Java | `mvn -f lib/java/pom.xml install` | [`lib/java/INSTALL.md`](lib/java/INSTALL.md) |
+| Kotlin | `mvn -f lib/kotlin/pom.xml install` | [`lib/kotlin/INSTALL.md`](lib/kotlin/INSTALL.md) |
+| PowerShell | `pwsh -NoProfile -File lib/powershell/install.ps1` | [`lib/powershell/INSTALL.md`](lib/powershell/INSTALL.md) |
+| Bash / cmd | `bash lib/bash/install.sh` | [`lib/bash/INSTALL.md`](lib/bash/INSTALL.md) |
+| Rust | `cargo add bcv-scraper --path ./lib/rust` | [`lib/rust/INSTALL.md`](lib/rust/INSTALL.md) |
+| Go | `go mod edit -replace=bcv-scraper=./lib/go && go mod edit -require=bcv-scraper@v0.0.0` | [`lib/go/INSTALL.md`](lib/go/INSTALL.md) |
+
+Ningún instalador consulta al BCV. Leer nunca abre red; para `refresh()` define `BCV_CORE` si el descargador no está junto al proyecto.
 
 | Lenguaje | Qué copiar | Dependencias | Para `refresh()` |
 |---|---|---|---|
-| Python | `core/bcv_core.py` **y** `lib/python/bcv_scraper.py` al mismo nivel | Python 3.10+, stdlib | Incluido en la copia |
+| Python | Paquete pip (`bcv_scraper`), o ambos `.py` juntos si copias a mano | Python 3.10+, stdlib | `BCV_CORE` o core hermano; leer no lo necesita |
 | JS / TS | `lib/js/` completo (`index.js`, `index.d.ts`, `package.json`) | Node 20+, sin dependencias | Define `BCV_CORE` o `BCV_FETCH_COMMAND`; leer no requiere Python |
 | C# | `lib/csharp/BcvScraper/` como `ProjectReference` | .NET 8, sin paquetes NuGet | Define `BCV_CORE` si no está junto al repo |
 | Java | `lib/java/src/main/java/dev/bcv/scraper/` | Java 17, sin dependencias | Define `BCV_CORE` si no está junto al repo |
@@ -109,7 +129,7 @@ from bcv import get_usd_rate
 print(get_usd_rate())
 ```
 
-El cliente detecta el `bcv_core.py` que esté a su lado; por eso deben copiarse **los dos juntos**.
+Ese ejemplo de copia manual necesita ambos archivos juntos. Con `pip install ./lib/python` no hace falta copiar el core para **leer**: `refresh()` lo busca en `BCV_CORE`, junto al módulo o en un `core/bcv_core.py` por encima del proyecto.
 
 ### Ejemplo: solo JS / TypeScript
 
