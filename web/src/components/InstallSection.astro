@@ -12,7 +12,7 @@ import goIcon from '../assets/svgs/go.svg?url';
 import phpIcon from '../assets/svgs/php.svg?url';
 import laravelIcon from '../assets/svgs/laravel.svg?url';
 
-const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
+const url = 'https://github.com/cris0d3v/la-tasita-de-hoy';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -95,7 +95,7 @@ const installers: Installer[] = [
     id: 'bash',
     lang: 'Bash / cmd',
     icon: bashIcon,
-    command: 'git clone https://github.com/cris0d3v/BCV-SCRAPER.git && bash BCV-SCRAPER/lib/bash/install.sh',
+    command: 'git clone https://github.com/cris0d3v/la-tasita-de-hoy.git && bash la-tasita-de-hoy/lib/bash/install.sh',
     guide: 'lib/bash/INSTALL.md',
     usage: 'source ~/.bcv-scraper/bcv.sh\n\nbcv_usd_rate',
     note: 'Bash y cmd no tienen paquete en un registro público. Esta opción usa el instalador del repositorio.',
@@ -112,7 +112,7 @@ const installers: Installer[] = [
     id: 'go',
     lang: 'Go',
     icon: goIcon,
-    command: 'git clone https://github.com/cris0d3v/BCV-SCRAPER.git && go mod edit -replace=la-tasita-de-hoy=./BCV-SCRAPER/lib/go',
+    command: 'git clone https://github.com/cris0d3v/la-tasita-de-hoy.git && go mod edit -replace=la-tasita-de-hoy=./la-tasita-de-hoy/lib/go',
     guide: 'lib/go/INSTALL.md',
     usage: 'usd, err := bcv.GetUsdRate("")',
     note: 'Go todavía no tiene una ruta pública de importación. Esta opción usa el módulo desde el repositorio.',
@@ -171,14 +171,28 @@ const installers: Installer[] = [
             <h3 class="panel-title">{item.lang}</h3>
             <button type="button" data-copy={item.command}>Copiar comando</button>
           </div>
-          <code class="panel-command" set:html={highlightCode(item.command)}></code>
+          <div
+            class="panel-command"
+            role="textbox"
+            aria-readonly="true"
+            aria-label="Comando de instalación"
+            tabindex="0"
+            set:html={highlightCode(item.command)}
+          ></div>
           {item.note ? <p class="panel-note">{item.note}</p> : null}
           <div class="panel-usage">
             <div class="usage-head">
               <span>Uso mínimo</span>
               <button type="button" data-copy={item.usage}>Copiar</button>
             </div>
-            <code class="panel-command" set:html={highlightCode(item.usage)}></code>
+            <div
+              class="panel-command"
+              role="textbox"
+              aria-readonly="true"
+              aria-label="Código de uso"
+              tabindex="0"
+              set:html={highlightCode(item.usage)}
+            ></div>
           </div>
           <a class="panel-guide" href={`${url}/blob/main/${item.guide}`}>Ver guía ↗</a>
         </div>

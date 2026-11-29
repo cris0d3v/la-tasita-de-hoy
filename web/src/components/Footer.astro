@@ -1,6 +1,7 @@
 ---
 import logoUrl from '../assets/svgs/logo-la-tasita-de-hoy.svg?url';
 import githubIcon from '../assets/svgs/github.svg?url';
+import { withBase } from '../utils/urls';
 
 interface Props {
   isHome: boolean;
@@ -8,13 +9,13 @@ interface Props {
 }
 
 const { isHome, section } = Astro.props;
-const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
+const url = 'https://github.com/cris0d3v/la-tasita-de-hoy';
 ---
 
 <footer class="site-footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <a class="nav-brand brand-mark" href={isHome ? '#inicio' : '/'}>
+      <a class="nav-brand brand-mark" href={isHome ? '#inicio' : withBase('/')}>
         <img class="brand-logo" src={logoUrl} width="18" height="18" alt="" aria-hidden="true" />
         <p>la-tasita<span>-de-hoy</span></p>
       </a>
@@ -30,12 +31,12 @@ const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
       </div>
       <div class="footer-group">
         <span>Legal</span>
-        <a href="/privacidad">Privacidad</a>
-        <a href="/terminos">Términos</a>
+        <a href={withBase('/privacidad')}>Privacidad</a>
+        <a href={withBase('/terminos')}>Términos</a>
       </div>
       <div class="footer-group">
         <span>Comunidad</span>
-        <a href="/contribuir">Contribuir</a>
+        <a href={withBase('/contribuir')}>Contribuir</a>
         <a href={`${url}/issues`} target="_blank" rel="noopener">
           <img class="github-icon" src={githubIcon} width="14" height="14" alt="" aria-hidden="true" />
           Issues ↗

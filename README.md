@@ -190,3 +190,7 @@ Los clientes solo leen la caché; ninguno abre HTTP. Si solo quieres consumir da
 ## Pruebas
 
 Cada rama incluye sus pruebas. La fixture mínima local `tests/fixtures/bcv_home_2026-11-30.html` contiene el fragmento HTML de prueba necesario (incluido el caso del bloque obsoleto de 2019) para verificar el parser sin consultar al BCV ni copiar el portal completo.
+
+## Documentación técnica
+
+Arquitectura, contrato de datos y el código que sigue cada API en [`docs/`](docs/README.md).

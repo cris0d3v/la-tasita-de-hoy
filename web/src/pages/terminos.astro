@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/urls';
 ---
 
 <BaseLayout title="Términos de uso - la-tasita-de-hoy" description="Uso, límites y responsabilidades de la-tasita-de-hoy, un proyecto independiente del BCV.">
@@ -37,13 +38,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p>El descargador se ejecuta desde tu equipo y abre la portada del BCV por ti. Tú decides usarlo y debes respetar las condiciones del sitio de destino y dejar de usarlo si el BCV cambia sus reglas. Este proyecto no actúa en tu nombre ante terceros ni obtiene permisos especiales.</p>
 
     <h2>Tus archivos y los límites</h2>
-    <p>La caché y el estado viven en <code>~/.bcv-scraper/</code>. Puedes moverla o borrarla; consulta la <a href="/privacidad">política de privacidad</a>.</p>
+    <p>La caché y el estado viven en <code>~/.bcv-scraper/</code>. Puedes moverla o borrarla; consulta la <a href={withBase('/privacidad')}>política de privacidad</a>.</p>
     <p>El código se entrega tal cual, sin garantías. No respondemos por pérdidas económicas, diferencias cambiarias, errores contables ni daños indirectos derivados de tasas desactualizadas o fallos de lectura. Verifica siempre en la fuente antes de usar una tasa en algo crítico.</p>
 
     <h2>Licencia</h2>
-    <p>El código se publica bajo licencia <a href="https://github.com/cris0d3v/BCV-SCRAPER/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Puedes usarlo, modificarlo y redistribuirlo conservando el aviso de copyright y la licencia. El software se entrega sin garantía, según indica esa licencia.</p>
+    <p>El código se publica bajo licencia <a href="https://github.com/cris0d3v/la-tasita-de-hoy/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Puedes usarlo, modificarlo y redistribuirlo conservando el aviso de copyright y la licencia. El software se entrega sin garantía, según indica esa licencia.</p>
 
     <h2>Si el BCV cambia su página</h2>
-    <p>El parser puede dejar de funcionar. Reporta el caso en el <a href="https://github.com/cris0d3v/BCV-SCRAPER/issues" target="_blank" rel="noopener">repositorio</a> con la fecha y el mensaje de error; así se corrige sin aumentar las consultas.</p>
+    <p>El parser puede dejar de funcionar. Reporta el caso en el <a href="https://github.com/cris0d3v/la-tasita-de-hoy/issues" target="_blank" rel="noopener">repositorio</a> con la fecha y el mensaje de error; así se corrige sin aumentar las consultas.</p>
   </div>
 </BaseLayout>

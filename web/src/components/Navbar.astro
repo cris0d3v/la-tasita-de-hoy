@@ -3,6 +3,7 @@ import logoUrl from '../assets/svgs/logo-la-tasita-de-hoy.svg?url';
 import githubIcon from '../assets/svgs/github.svg?url';
 import moonIcon from '../assets/images/moon.svg?url';
 import sunIcon from '../assets/images/sun.svg?url';
+import { withBase } from '../utils/urls';
 
 interface Props {
   isHome: boolean;
@@ -10,12 +11,12 @@ interface Props {
 }
 
 const { isHome, section } = Astro.props;
-const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
+const url = 'https://github.com/cris0d3v/la-tasita-de-hoy';
 ---
 
 <nav class="navbar" aria-label="Navegación principal">
   <div class="nav-inner">
-    <a class="nav-brand brand-mark" href={isHome ? '#inicio' : '/'}>
+    <a class="nav-brand brand-mark" href={isHome ? '#inicio' : withBase('/')}>
       <img class="brand-logo" src={logoUrl} width="18" height="18" alt="" aria-hidden="true" />
       la-tasita<span>-de-hoy</span>
     </a>
@@ -25,7 +26,7 @@ const url = 'https://github.com/cris0d3v/BCV-SCRAPER';
       <a href={section('diseno')}>Cómo funciona</a>
       <a href={section('instalar')}>Instalar</a>
       <a href={section('api')}>API</a>
-      <a href="/contribuir">Contribuir</a>
+      <a href={withBase('/contribuir')}>Contribuir</a>
     </div>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Usar modo oscuro">
       <img class="theme-icon theme-icon-moon" src={moonIcon} width="16" height="16" alt="" aria-hidden="true" />

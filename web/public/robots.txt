@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cris0d3v.github.io/la-tasita-de-hoy/sitemap.xml
