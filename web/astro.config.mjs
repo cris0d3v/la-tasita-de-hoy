@@ -1,3 +1,6 @@
-import { defineConfig } from "astro/config";
+import { defineConfig } from 'astro/config';
 
-export default defineConfig({});
+export default defineConfig({
+  site: 'https://cris0d3v.github.io',
+  base: '/la-tasita-de-hoy',
+});

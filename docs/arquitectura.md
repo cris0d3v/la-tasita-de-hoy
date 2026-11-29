@@ -70,7 +70,18 @@ El repositorio mantiene `~/.bcv-scraper/` por compatibilidad con el diseño orig
 
 ### SEO y GitHub Pages
 
-La URL pública planeada es `https://cris0d3v.github.io/la-tasita-de-hoy/`. `web/public/sitemap.xml` y `web/public/robots.txt` usan ya esa ruta, y `BaseLayout` genera metadatos absolutos con ese prefijo. `astro.config.mjs` se dejó sin `site`/`base` a petición explícita: **hay que configurarlos al publicar** para que los assets `/_astro/...` y los enlaces internos queden bajo `/la-tasita-de-hoy/`. Mientras tanto, `web/dist/` funciona en local o en la raíz de un dominio.
+La URL pública planeada es `https://cris0d3v.github.io/la-tasita-de-hoy/`. `web/public/sitemap.xml` y `web/public/robots.txt` usan ya esa ruta, y `BaseLayout` genera metadatos absolutos con ese prefijo. `web/astro.config.mjs` define `site: 'https://cris0d3v.github.io'` y `base: '/la-tasita-de-hoy'`, así que `npm run build` genera los assets y enlaces bajo esa ruta sin flags adicionales.
+
+## CI/CD
+
+Hay dos workflows en [`.github/workflows/`](../.github/workflows):
+
+| Workflow | Cuándo | Qué hace |
+| --- | --- | --- |
+| [`ci.yml`](../.github/workflows/ci.yml) | Push en cualquier rama y pull requests | Pruebas del core/Python (`unittest`), pruebas del cliente JS (`npm test`) y comprobación + compilación de la web. |
+| [`deploy.yml`](../.github/workflows/deploy.yml) | Push a `main` y ejecución manual | Compila la web con la configuración de GitHub Pages, sube `web/dist/` como artefacto y publica con `actions/deploy-pages@v4`. |
+
+Antes del primer despliegue hay que configurar en el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**. El workflow usa Node 24 (Astro 7 requiere >= 22.23.4) e `npm ci` con `web/package-lock.json`.
 
 ## Estado de publicación
 
