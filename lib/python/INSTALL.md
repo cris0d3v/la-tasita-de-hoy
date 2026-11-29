@@ -1,28 +1,38 @@
-# Instalar el cliente Python
+# Instalar y empaquetar el cliente Python
 
-Desde la raíz del repo (no hay paquete publicado en PyPI):
+El paquete `bcv-scraper-client` es independiente: incluye solo `bcv_scraper.py` y su `README.md`.
+
+## Desde el proyecto local
 
 ```bash
 python -m pip install ./lib/python
 ```
 
-En un proyecto ya instalado, apunta también al descargador si quieres `refresh()`:
+## Generar el wheel local
+
+Desde la raíz del repo:
 
 ```bash
-set BCV_CORE=C:\ruta\a\BCV-SCRAPER\core\bcv_core.py   :: cmd de Windows
-$env:BCV_CORE = 'C:\ruta\a\BCV-SCRAPER\core\bcv_core.py'  # PowerShell
-export BCV_CORE=/ruta/a/BCV-SCRAPER/core/bcv_core.py  # Bash
+python -m pip wheel ./lib/python --no-deps -w ./wheels
 ```
 
-Uso:
+Debe aparecer `./wheels/bcv_scraper_client-0.1.0-py3-none-any.whl`.
 
-```python
-from bcv_scraper import get_snapshot, get_rate, get_usd_rate, get_value_date, refresh
+## Probar la instalación local en otro entorno
 
-print(get_usd_rate())
-refresh()
+```bash
+python -m venv demo-python
+./demo-python/Scripts/python -m pip install ./wheels/bcv_scraper_client-0.1.0-py3-none-any.whl
+./demo-python/Scripts/python -c "from bcv_scraper import get_usd_rate; print(get_usd_rate())"
 ```
 
-Leer no necesita el core ni Python del repo. `refresh()` lo busca en `BCV_CORE`, junto al módulo o en un `core/bcv_core.py` por encima del directorio actual.
+En Linux/macOS usa `./demo-python/bin/python`. Leer no requiere Python del repo ni dependencias; para `refresh()` define `BCV_CORE` o `BCV_FETCH_COMMAND`.
 
-Desinstalar: `python -m pip uninstall bcv-scraper-client`.
+## Publicar en PyPI
+
+```bash
+python -m pip install --upgrade twine
+python -m twine upload ./wheels/*
+```
+
+Twine pedirá las credenciales o leerá `TWINE_USERNAME` y `TWINE_PASSWORD`. Para TestPyPI añade `--repository-url https://test.pypi.org/legacy/`.

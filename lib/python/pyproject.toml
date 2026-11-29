@@ -4,9 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bcv-scraper-client"
-version = "1.0.0"
+version = "0.1.0"
 description = "Cliente de solo lectura del snapshot del BCV"
+readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Cristian Martínez" }]
+keywords = ["bcv", "venezuela", "tipo-de-cambio", "snapshot"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/cris0d3v/BCV-SCRAPER"
 
 [tool.setuptools]
 py-modules = ["bcv_scraper"]
