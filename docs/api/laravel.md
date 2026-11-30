@@ -1,6 +1,6 @@
 # API Laravel
 
-Paquete `cris0d3v/la-tasita-de-hoy-laravel` 0.1.0. Es una capa sobre el cliente PHP: no implementa lectura ni descarga propia, solo inyecta configuración, registra el service provider y expone facade y comando Artisan.
+Paquete `cris0d3v/la-tasita-de-hoy-laravel` 1.0.0. Es una capa sobre el cliente PHP: no implementa lectura ni descarga propia, solo inyecta configuración, registra el service provider y expone facade y comando Artisan.
 
 Archivos:
 
@@ -49,7 +49,7 @@ refresh(): ?array
 ## Instalación
 
 ```bash
-composer require cris0d3v/la-tasita-de-hoy-laravel:@dev
+composer require cris0d3v/la-tasita-de-hoy-laravel:^1.0
 php artisan vendor:publish --tag=bcv-scraper-config
 ```
 

@@ -7,7 +7,7 @@ En el `composer.json` de tu aplicación añade el repositorio de ruta:
 ```json
 {
   "repositories": [
-    { "type": "path", "url": "../BCV-SCRAPER/lib/php" }
+    { "type": "path", "url": "../la-tasita-de-hoy/lib/php" }
   ]
 }
 ```
@@ -15,7 +15,7 @@ En el `composer.json` de tu aplicación añade el repositorio de ruta:
 Luego instala:
 
 ```bash
-composer require cris0d3v/la-tasita-de-hoy:@dev
+composer require cris0d3v/la-tasita-de-hoy:^1.0
 ```
 
 Uso:
@@ -34,7 +34,7 @@ Leer no requiere Python. Para `refresh()`, define `BCV_CORE` (ruta a `core/bcv_c
 ```php
 Client::configure([
     'cacheFile' => '/ruta/a/bcv-2026-11-29.json',
-    'core' => '/ruta/a/BCV-SCRAPER/core/bcv_core.py',
+    'core' => '/ruta/a/la-tasita-de-hoy/core/bcv_core.py',
 ]);
 ```
 

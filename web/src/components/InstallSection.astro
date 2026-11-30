@@ -51,6 +51,7 @@ const installers: Installer[] = [
     command: 'python -m pip install ./lib/python',
     guide: 'lib/python/INSTALL.md',
     usage: 'from bcv_scraper import get_usd_rate\n\nprint(get_usd_rate())',
+    note: 'La v1.0.0 está preparada para PyPI; hasta que se publique, instala desde el clon.',
   },
   {
     id: 'js',
@@ -59,6 +60,7 @@ const installers: Installer[] = [
     command: 'npm install ./lib/js',
     guide: 'lib/js/INSTALL.md',
     usage: "import { getUsdRate } from 'la-tasita-de-hoy';\n\nconsole.log(getUsdRate());",
+    note: 'La v1.0.0 está preparada para npm; hasta que se publique, instala desde el clon.',
   },
   {
     id: 'csharp',
@@ -127,7 +129,7 @@ const installers: Installer[] = [
     id: 'php',
     lang: 'PHP',
     icon: phpIcon,
-    command: 'composer config repositories.bcv path ../la-tasita-de-hoy/lib/php\ncomposer require cris0d3v/la-tasita-de-hoy:@dev',
+    command: 'composer config repositories.bcv path ../la-tasita-de-hoy/lib/php\ncomposer require cris0d3v/la-tasita-de-hoy:^1.0',
     guide: 'lib/php/INSTALL.md',
     usage: 'use BcvScraper\\Client;\n\necho Client::getUsdRate();',
     note: 'Ejecútalo en tu aplicación; no hay paquete en Packagist.',
@@ -136,7 +138,7 @@ const installers: Installer[] = [
     id: 'laravel',
     lang: 'Laravel',
     icon: laravelIcon,
-    command: 'composer config repositories.bcv path ../la-tasita-de-hoy/lib/php\ncomposer config repositories.bcv-laravel path ../la-tasita-de-hoy/lib/laravel\ncomposer require cris0d3v/la-tasita-de-hoy-laravel:@dev',
+    command: 'composer config repositories.bcv path ../la-tasita-de-hoy/lib/php\ncomposer config repositories.bcv-laravel path ../la-tasita-de-hoy/lib/laravel\ncomposer require cris0d3v/la-tasita-de-hoy-laravel:^1.0',
     guide: 'lib/laravel/INSTALL.md',
     usage: 'use BcvScraper\\Laravel\\Facades\\BcvScraper;\n\n$tasa = BcvScraper::getUsdRate();',
     note: 'Ejecútalo en tu aplicación Laravel; no hay paquetes en Packagist.',
@@ -146,7 +148,7 @@ const installers: Installer[] = [
 
 <section id="instalar">
   <SectionHeading kicker="Paquetes" title="Elige tu lenguaje" />
-  <p class="note">Todavía no hay paquetes publicados en registros públicos. Clona el repositorio y ejecuta los comandos de cada pestaña desde la raíz del clon; las notas indican las excepciones. Las librerías leen la caché de tu equipo: no piden claves ni abren red por su cuenta.</p>
+  <p class="note">La v1.0.0 ya está preparada para PyPI y npm, pero aún no está publicada. Hasta entonces, clona el repositorio y ejecuta los comandos de cada pestaña desde la raíz del clon; las notas indican las excepciones. Las librerías leen la caché de tu equipo: no piden claves ni abren red por su cuenta.</p>
   <div class="tab-panel">
     <div class="panel-head">
       <h3 class="panel-title">Paso 0 · Clonar el repositorio</h3>

@@ -1,6 +1,6 @@
 # API C#
 
-Archivos: [`lib/csharp/BcvScraper/Bcv.cs`](../../lib/csharp/BcvScraper/Bcv.cs) y [`BcvSnapshot.cs`](../../lib/csharp/BcvScraper/BcvSnapshot.cs). Paquete `la-tasita-de-hoy` 0.1.0, .NET 8, `System.Text.Json`, sin paquetes NuGet.
+Archivos: [`lib/csharp/BcvScraper/Bcv.cs`](../../lib/csharp/BcvScraper/Bcv.cs) y [`BcvSnapshot.cs`](../../lib/csharp/BcvScraper/BcvSnapshot.cs). Paquete `la-tasita-de-hoy` 1.0.0, .NET 8, `System.Text.Json`, sin paquetes NuGet.
 
 ```csharp
 using BcvScraper;

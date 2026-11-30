@@ -21,7 +21,7 @@ git clone https://github.com/cris0d3v/la-tasita-de-hoy.git
 cd la-tasita-de-hoy
 ```
 
-Después elige un lenguaje en los badges de abajo. Para leer no necesitas instalar nada más: usa un snapshot de ejemplo o el de `~/.bcv-scraper/cache/`. Para actualizar necesitas Python 3.10+ (y Node 20+ si usas JS/TS).
+Después elige un lenguaje en los badges de abajo. La versión 1.0.0 está preparada para PyPI y npm; mientras no se publique, las guías instalan desde las rutas locales del clon. Para leer no necesitas instalar nada más: usa un snapshot de ejemplo o el de `~/.bcv-scraper/cache/`. Para actualizar necesitas Python 3.10+ (y Node 20+ si usas JS/TS).
 
 ## Lenguajes
 

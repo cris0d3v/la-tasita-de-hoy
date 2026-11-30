@@ -2,7 +2,8 @@
   "name": "cris0d3v/la-tasita-de-hoy",
   "description": "Lector local del tipo de cambio de referencia del BCV",
   "type": "library",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "homepage": "https://github.com/cris0d3v/la-tasita-de-hoy",
   "license": "MIT",
   "require": {
     "php": ">=8.1"

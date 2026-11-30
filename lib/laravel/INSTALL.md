@@ -7,8 +7,8 @@ En el `composer.json` de tu aplicación añade ambos repositorios de ruta:
 ```json
 {
   "repositories": [
-    { "type": "path", "url": "../BCV-SCRAPER/lib/php" },
-    { "type": "path", "url": "../BCV-SCRAPER/lib/laravel" }
+    { "type": "path", "url": "../la-tasita-de-hoy/lib/php" },
+    { "type": "path", "url": "../la-tasita-de-hoy/lib/laravel" }
   ]
 }
 ```
@@ -16,7 +16,7 @@ En el `composer.json` de tu aplicación añade ambos repositorios de ruta:
 Luego instala:
 
 ```bash
-composer require cris0d3v/la-tasita-de-hoy-laravel:@dev
+composer require cris0d3v/la-tasita-de-hoy-laravel:^1.0
 ```
 
 Laravel registra automáticamente el `ServiceProvider` y el alias `BcvScraper`. Si tu aplicación desactiva el auto-discovery, añade manualmente:

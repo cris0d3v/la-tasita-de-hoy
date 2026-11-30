@@ -5,7 +5,7 @@ El artefacto Maven `dev.bcv.scraper:la-tasita-de-hoy-kotlin` es independiente: e
 ## Desde el repositorio local
 
 ```bash
-mvn -f ../BCV-SCRAPER/lib/kotlin/pom.xml install
+mvn -f ../la-tasita-de-hoy/lib/kotlin/pom.xml install
 ```
 
 Luego, en el `pom.xml` de tu aplicación:

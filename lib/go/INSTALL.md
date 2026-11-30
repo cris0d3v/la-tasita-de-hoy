@@ -4,7 +4,7 @@ No hay módulo publicado: se apunta al repo local con `replace`.
 
 ```bash
 cd mi-app
-go mod edit -replace=la-tasita-de-hoy=../BCV-SCRAPER/lib/go
+go mod edit -replace=la-tasita-de-hoy=../la-tasita-de-hoy/lib/go
 go mod edit -require=la-tasita-de-hoy@v0.0.0
 ```
 

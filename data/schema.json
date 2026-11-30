@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/cris0d3v/BCV-SCRAPER/blob/main/data/schema.json",
+  "$id": "https://github.com/cris0d3v/la-tasita-de-hoy/blob/main/data/schema.json",
   "title": "BCV snapshot",
   "description": "Snapshot diario del Tipo de Cambio de Referencia publicado por el Banco Central de Venezuela.",
   "type": "object",

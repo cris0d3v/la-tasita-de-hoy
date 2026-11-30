@@ -5,7 +5,7 @@ El artefacto Maven `dev.bcv.scraper:la-tasita-de-hoy` es independiente: el `pom.
 ## Desde el repositorio local
 
 ```bash
-mvn -f ../BCV-SCRAPER/lib/java/pom.xml install
+mvn -f ../la-tasita-de-hoy/lib/java/pom.xml install
 ```
 
 Luego, en el `pom.xml` de tu aplicación:

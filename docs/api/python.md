@@ -1,6 +1,6 @@
 # API Python
 
-Archivo: [`lib/python/bcv_scraper.py`](../../lib/python/bcv_scraper.py). Paquete: `la-tasita-de-hoy` 0.1.0 (`pyproject.toml`, módulo `bcv_scraper`), Python >= 3.10, solo stdlib.
+Archivo: [`lib/python/bcv_scraper.py`](../../lib/python/bcv_scraper.py). Paquete: `la-tasita-de-hoy` 1.0.0 (`pyproject.toml`, módulo `bcv_scraper`), Python >= 3.10, solo stdlib.
 
 ```python
 from bcv_scraper import get_snapshot, get_rate, get_usd_rate, get_value_date, refresh

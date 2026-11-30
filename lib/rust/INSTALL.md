@@ -4,7 +4,7 @@ No hay crate publicado en crates.io: se añade por ruta local con `cargo add`.
 
 ```bash
 cd mi-app
-cargo add la-tasita-de-hoy --path ../BCV-SCRAPER/lib/rust
+cargo add la-tasita-de-hoy --path ../la-tasita-de-hoy/lib/rust
 ```
 
 Esto añade `serde` y `serde_json` a tu `Cargo.lock`. Verificación: `cargo test` dentro de `lib/rust`.

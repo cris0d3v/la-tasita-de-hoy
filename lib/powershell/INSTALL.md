@@ -5,13 +5,13 @@ El módulo `LaTasitaDeHoy` es independiente: el manifiesto y el `.psm1` viven so
 ## Desde el repositorio local
 
 ```powershell
-pwsh -NoProfile -File ../BCV-SCRAPER/lib/powershell/install.ps1
+pwsh -NoProfile -File ../la-tasita-de-hoy/lib/powershell/install.ps1
 ```
 
 O elige otra ruta:
 
 ```powershell
-pwsh -NoProfile -File ../BCV-SCRAPER/lib/powershell/install.ps1 -Destination "$HOME/MisModulos/LaTasitaDeHoy"
+pwsh -NoProfile -File ../la-tasita-de-hoy/lib/powershell/install.ps1 -Destination "$HOME/MisModulos/LaTasitaDeHoy"
 ```
 
 Uso:

@@ -9,7 +9,7 @@
   <packaging>jar</packaging>
   <name>la-tasita-de-hoy-kotlin</name>
   <description>Cliente Kotlin de solo lectura del tipo de cambio de referencia del BCV</description>
-  <url>https://github.com/cris0d3v/BCV-SCRAPER</url>
+  <url>https://github.com/cris0d3v/la-tasita-de-hoy</url>
   <licenses>
     <license>
       <name>MIT License</name>
@@ -24,9 +24,9 @@
     </developer>
   </developers>
   <scm>
-    <connection>scm:git:git://github.com/cris0d3v/BCV-SCRAPER.git</connection>
-    <developerConnection>scm:git:git@github.com:cris0d3v/BCV-SCRAPER.git</developerConnection>
-    <url>https://github.com/cris0d3v/BCV-SCRAPER</url>
+    <connection>scm:git:git://github.com/cris0d3v/la-tasita-de-hoy.git</connection>
+    <developerConnection>scm:git:git@github.com:cris0d3v/la-tasita-de-hoy.git</developerConnection>
+    <url>https://github.com/cris0d3v/la-tasita-de-hoy</url>
     <tag>HEAD</tag>
   </scm>
   <properties>

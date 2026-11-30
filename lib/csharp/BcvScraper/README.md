@@ -14,4 +14,4 @@ BcvSnapshot actualizado = Bcv.Refresh();
 
 Para `Refresh()` define `BCV_CORE` con la ruta al descargador, o `BCV_FETCH_COMMAND` con un comando propio. Leer no necesita Python.
 
-Licencia MIT. Repositorio: https://github.com/cris0d3v/BCV-SCRAPER
+Licencia MIT. Repositorio: https://github.com/cris0d3v/la-tasita-de-hoy

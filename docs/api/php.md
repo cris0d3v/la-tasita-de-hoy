@@ -1,6 +1,6 @@
 # API PHP
 
-Archivo: [`lib/php/src/Client.php`](../../lib/php/src/Client.php). Paquete `cris0d3v/la-tasita-de-hoy` 0.1.0, PHP >= 8.1, sin dependencias, autoload PSR-4 `BcvScraper\`.
+Archivo: [`lib/php/src/Client.php`](../../lib/php/src/Client.php). Paquete `cris0d3v/la-tasita-de-hoy` 1.0.0, PHP >= 8.1, sin dependencias, autoload PSR-4 `BcvScraper\`.
 
 ```php
 use BcvScraper\Client;
@@ -41,7 +41,7 @@ Opciones aceptadas por `configure()`: `cacheFile`, `cacheDir`, `fetchCommand`, `
 ## Instalación
 
 ```bash
-composer require cris0d3v/la-tasita-de-hoy:@dev
+composer require cris0d3v/la-tasita-de-hoy:^1.0
 ```
 
 Requiere configurar un repositorio Composer de tipo `path` apuntando a `lib/php` (ver [`INSTALL.md`](../../lib/php/INSTALL.md)).

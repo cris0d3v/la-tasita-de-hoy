@@ -13,4 +13,4 @@ const snapshot = getSnapshot();
 
 Para `refresh()` define `BCV_CORE` o `BCV_FETCH_COMMAND`. Leer no necesita Python ni dependencias.
 
-Licencia MIT. Repositorio: https://github.com/cris0d3v/BCV-SCRAPER
+Licencia MIT. Repositorio: https://github.com/cris0d3v/la-tasita-de-hoy

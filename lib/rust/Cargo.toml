@@ -3,6 +3,7 @@ name = "la-tasita-de-hoy"
 version = "1.0.0"
 edition = "2021"
 description = "Cliente de solo lectura del tipo de cambio del BCV"
+repository = "https://github.com/cris0d3v/la-tasita-de-hoy"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "la-tasita-de-hoy"
-version = "0.1.0"
+version = "1.0.0"
 description = "Cliente de solo lectura del snapshot del BCV"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,7 +17,7 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/cris0d3v/BCV-SCRAPER"
+Repository = "https://github.com/cris0d3v/la-tasita-de-hoy"
 
 [tool.setuptools]
 py-modules = ["bcv_scraper"]
